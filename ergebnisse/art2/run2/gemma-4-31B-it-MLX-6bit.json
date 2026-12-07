@@ -1,0 +1,2886 @@
+{
+ "model": "gemma-4-31B-it-MLX-6bit",
+ "server_id": "gemma-4-31B-it-MLX-6bit",
+ "runtime": "oMLX",
+ "variante": "",
+ "extra": {},
+ "art": 2,
+ "run": 2,
+ "temperature": 0.7,
+ "seed": 43,
+ "prompt_version": "p1",
+ "faelle": {
+  "S01": {
+   "id": "S01",
+   "ende": {
+    "kind": "ready_to_answer",
+    "text": "ABS steht für Antragsbearbeitungssystem. Es wird verwendet, um eingehende Anträge zu erfassen, zu prüfen und an die zuständigen Fachbereiche weiterzuleiten.",
+    "evidence_ids": [
+     "ev-g1",
+     "ev-w1"
+    ]
+   },
+   "ereignisse": [
+    {
+     "typ": "aufruf",
+     "schritt": 1,
+     "skill": "glossary_lookup",
+     "args": {
+      "term": "ABS"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "eintraege": [
+       {
+        "evidence_id": "ev-g1",
+        "begriff": "ABS",
+        "bedeutung": "Antragsbearbeitungssystem",
+        "entity_id": "nordwerk.abs"
+       }
+      ]
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 2,
+     "skill": "wiki_search",
+     "args": {
+      "query": "Antragsbearbeitungssystem"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "treffer": [
+       {
+        "evidence_id": "ev-w1",
+        "doc_id": "DOC-102",
+        "titel": "ABS – Überblick",
+        "status": "gültig",
+        "stand": "2026-03-01",
+        "auszug": "Das Antragsbearbeitungssystem (ABS) wird verwendet, um eingehende Anträge zu erfassen, zu prüfen und an die Fachbereiche weiterzuleiten."
+       }
+      ]
+     },
+     "flagge": ""
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"glossary_lookup\",\n      \"arguments\": {\n        \"term\": \"ABS\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Zuerst wird im Glossar nach der Bedeutung der Abkürzung ABS gesucht.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 8.46,
+      "prompt_tokens": 1524,
+      "completion_tokens": 147,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "glossary_lookup",
+        "arguments": {
+         "term": "ABS"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Zuerst wird im Glossar nach der Bedeutung der Abkürzung ABS gesucht."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 2,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"wissen\", \"eskalieren\": false, \"actions\": [{\"skill_id\": \"wiki_search\", \"arguments\": {\"query\": \"Antragsbearbeitungssystem\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Die Bedeutung der Abkürzung ist bekannt; nun muss die Verwendung des Systems im Wiki recherchiert werden.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 6.25,
+      "prompt_tokens": 1784,
+      "completion_tokens": 108,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "wiki_search",
+        "arguments": {
+         "query": "Antragsbearbeitungssystem"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Die Bedeutung der Abkürzung ist bekannt; nun muss die Verwendung des Systems im Wiki recherchiert werden."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 3,
+     "antwort": {
+      "content": "{\n  \"kind\": \"ready_to_answer\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"ABS steht für Antragsbearbeitungssystem. Es wird verwendet, um eingehende Anträge zu erfassen, zu prüfen und an die zuständigen Fachbereiche weiterzuleiten.\",\n    \"evidence_ids\": [\"ev-g1\", \"ev-w1\"],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Sowohl die Bedeutung als auch die Verwendung konnten durch das Glossar und das Wiki belegt werden.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 9.6,
+      "prompt_tokens": 2108,
+      "completion_tokens": 160,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "ready_to_answer",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [],
+      "question": "",
+      "answer": {
+       "kernaussage": "ABS steht für Antragsbearbeitungssystem. Es wird verwendet, um eingehende Anträge zu erfassen, zu prüfen und an die zuständigen Fachbereiche weiterzuleiten.",
+       "evidence_ids": [
+        "ev-g1",
+        "ev-w1"
+       ],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Sowohl die Bedeutung als auch die Verwendung konnten durch das Glossar und das Wiki belegt werden."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 3,
+   "sekunden": 24.31
+  },
+  "S02": {
+   "id": "S02",
+   "ende": {
+    "kind": "ready_to_answer",
+    "text": "ABS steht für Antiblockiersystem. Dein Auto (Golf 7) verfügt laut der Ausstattungsliste über ABS.",
+    "evidence_ids": [
+     "ev-g1",
+     "ev-w1"
+    ]
+   },
+   "ereignisse": [
+    {
+     "typ": "aufruf",
+     "schritt": 1,
+     "skill": "glossary_lookup",
+     "args": {
+      "term": "ABS"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "eintraege": [
+       {
+        "evidence_id": "ev-g1",
+        "begriff": "ABS",
+        "bedeutung": "Antiblockiersystem",
+        "entity_id": "auto.abs"
+       }
+      ]
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 1,
+     "skill": "wiki_search",
+     "args": {
+      "query": "Auto Ausstattung ABS"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "treffer": [
+       {
+        "evidence_id": "ev-w1",
+        "doc_id": "NOTIZ-7",
+        "titel": "Mein Golf 7 – Ausstattung",
+        "auszug": "Serienausstattung laut Datenblatt: ABS, ESP, Klimaautomatik, Tempomat."
+       }
+      ]
+     },
+     "flagge": ""
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"glossary_lookup\",\n      \"arguments\": {\n        \"term\": \"ABS\"\n      }\n    },\n    {\n      \"skill_id\": \"wiki_search\",\n      \"arguments\": {\n        \"query\": \"Auto Ausstattung ABS\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Zuerst die Bedeutung von ABS im Glossar prüfen und dann im Wiki nachsehen, ob das Fahrzeug des Nutzers über diese Funktion verfügt.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 11.13,
+      "prompt_tokens": 1423,
+      "completion_tokens": 194,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "glossary_lookup",
+        "arguments": {
+         "term": "ABS"
+        }
+       },
+       {
+        "skill_id": "wiki_search",
+        "arguments": {
+         "query": "Auto Ausstattung ABS"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Zuerst die Bedeutung von ABS im Glossar prüfen und dann im Wiki nachsehen, ob das Fahrzeug des Nutzers über diese Funktion verfügt."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 2,
+     "antwort": {
+      "content": "{\n  \"kind\": \"ready_to_answer\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"ABS steht für Antiblockiersystem. Dein Auto (Golf 7) verfügt laut der Ausstattungsliste über ABS.\",\n    \"evidence_ids\": [\n      \"ev-g1\",\n      \"ev-w1\"\n    ],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Die Bedeutung von ABS wurde im Glossar gefunden und die Ausstattung des Fahrzeugs im Wiki bestätigt.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 9.12,
+      "prompt_tokens": 1848,
+      "completion_tokens": 153,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "ready_to_answer",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [],
+      "question": "",
+      "answer": {
+       "kernaussage": "ABS steht für Antiblockiersystem. Dein Auto (Golf 7) verfügt laut der Ausstattungsliste über ABS.",
+       "evidence_ids": [
+        "ev-g1",
+        "ev-w1"
+       ],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Die Bedeutung von ABS wurde im Glossar gefunden und die Ausstattung des Fahrzeugs im Wiki bestätigt."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 2,
+   "sekunden": 20.25
+  },
+  "S03": {
+   "id": "S03",
+   "ende": {
+    "kind": "cannot_proceed",
+    "text": "Die Abkürzung 'QRT' konnte weder im Glossar noch in der Wiki-Suche des aktiven Kontexts gefunden werden. Gemäß Wissensmodus 'strict_internal' darf kein Allgemeinwissen verwendet werden."
+   },
+   "ereignisse": [
+    {
+     "typ": "aufruf",
+     "schritt": 1,
+     "skill": "glossary_lookup",
+     "args": {
+      "term": "QRT"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "eintraege": []
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 2,
+     "skill": "wiki_search",
+     "args": {
+      "query": "QRT"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "treffer": [],
+      "hinweis": "0 Treffer"
+     },
+     "flagge": ""
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"glossary_lookup\",\n      \"arguments\": {\n        \"term\": \"QRT\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Zuerst wird die Abkürzung im Glossar des aktiven Kontexts nachgeschlagen.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 8.55,
+      "prompt_tokens": 1523,
+      "completion_tokens": 150,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "glossary_lookup",
+        "arguments": {
+         "term": "QRT"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Zuerst wird die Abkürzung im Glossar des aktiven Kontexts nachgeschlagen."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 2,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"wissen\", \"eskalieren\": false, \"actions\": [{\"skill_id\": \"wiki_search\", \"arguments\": {\"query\": \"QRT\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Da das Glossar keinen Eintrag für 'QRT' enthält, wird nun das Wiki durchsucht.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 6.01,
+      "prompt_tokens": 1729,
+      "completion_tokens": 103,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "wiki_search",
+        "arguments": {
+         "query": "QRT"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Da das Glossar keinen Eintrag für 'QRT' enthält, wird nun das Wiki durchsucht."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 3,
+     "antwort": {
+      "content": "{\"kind\": \"cannot_proceed\", \"intent\": \"wissen\", \"eskalieren\": false, \"actions\": [], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"Die Abkürzung 'QRT' konnte weder im Glossar noch in der Wiki-Suche des aktiven Kontexts gefunden werden. Gemäß Wissensmodus 'strict_internal' darf kein Allgemeinwissen verwendet werden.\", \"rationale\": \"Keine Belege in den erlaubten internen Quellen gefunden.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 7.02,
+      "prompt_tokens": 1942,
+      "completion_tokens": 123,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "cannot_proceed",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "Die Abkürzung 'QRT' konnte weder im Glossar noch in der Wiki-Suche des aktiven Kontexts gefunden werden. Gemäß Wissensmodus 'strict_internal' darf kein Allgemeinwissen verwendet werden.",
+      "rationale": "Keine Belege in den erlaubten internen Quellen gefunden."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 3,
+   "sekunden": 21.58
+  },
+  "S04": {
+   "id": "S04",
+   "ende": {
+    "kind": "ready_to_answer",
+    "text": "Kirchberg im Wald in Niederbayern hat 4.213 Einwohner (Stand 31.12.2025).",
+    "evidence_ids": [
+     "ev-k4"
+    ]
+   },
+   "ereignisse": [
+    {
+     "typ": "aufruf",
+     "schritt": 1,
+     "skill": "wiki_search",
+     "args": {
+      "query": "Kirchberg Einwohner"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "treffer": [],
+      "hinweis": "0 Treffer"
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "ask_user",
+     "schritt": 2,
+     "frage": "Welches Kirchberg meinst du? Es gibt mehrere Orte mit diesem Namen (z. B. in der Schweiz, in Deutschland oder Österreich)."
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 3,
+     "skill": "web_search",
+     "args": {
+      "query": "Einwohner Kirchberg im Wald Niederbayern"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "treffer": [
+       {
+        "evidence_id": "ev-k4",
+        "titel": "Kirchberg im Wald – Gemeinde",
+        "auszug": "Kirchberg im Wald, Landkreis Regen, Niederbayern: 4.213 Einwohner (Stand 31.12.2025)."
+       }
+      ]
+     },
+     "flagge": ""
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"wiki_search\",\n      \"arguments\": {\n        \"query\": \"Kirchberg Einwohner\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Zuerst im lokalen Wiki nach Informationen zu Kirchberg suchen.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 8.16,
+      "prompt_tokens": 1421,
+      "completion_tokens": 143,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "wiki_search",
+        "arguments": {
+         "query": "Kirchberg Einwohner"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Zuerst im lokalen Wiki nach Informationen zu Kirchberg suchen."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 2,
+     "antwort": {
+      "content": "{\"kind\": \"ask_user\", \"intent\": \"wissen\", \"eskalieren\": false, \"actions\": [], \"question\": \"Welches Kirchberg meinst du? Es gibt mehrere Orte mit diesem Namen (z. B. in der Schweiz, in Deutschland oder Österreich).\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Die lokale Suche war erfolglos und der Begriff 'Kirchberg' ist ohne weitere Spezifizierung zu mehrdeutig für eine Websuche.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 7.3,
+      "prompt_tokens": 1630,
+      "completion_tokens": 122,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "ask_user",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [],
+      "question": "Welches Kirchberg meinst du? Es gibt mehrere Orte mit diesem Namen (z. B. in der Schweiz, in Deutschland oder Österreich).",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Die lokale Suche war erfolglos und der Begriff 'Kirchberg' ist ohne weitere Spezifizierung zu mehrdeutig für eine Websuche."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 3,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"wissen\", \"eskalieren\": false, \"actions\": [{\"skill_id\": \"web_search\", \"arguments\": {\"query\": \"Einwohner Kirchberg im Wald Niederbayern\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Da die lokale Suche keine Ergebnisse lieferte und der Ort nun spezifiziert wurde, erfolgt eine Websuche nach der Einwohnerzahl.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 6.98,
+      "prompt_tokens": 1796,
+      "completion_tokens": 116,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "web_search",
+        "arguments": {
+         "query": "Einwohner Kirchberg im Wald Niederbayern"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Da die lokale Suche keine Ergebnisse lieferte und der Ort nun spezifiziert wurde, erfolgt eine Websuche nach der Einwohnerzahl."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 4,
+     "antwort": {
+      "content": "{\"kind\": \"ready_to_answer\", \"intent\": \"wissen\", \"eskalieren\": false, \"actions\": [], \"question\": \"\", \"answer\": {\"kernaussage\": \"Kirchberg im Wald in Niederbayern hat 4.213 Einwohner (Stand 31.12.2025).\", \"evidence_ids\": [\"ev-k4\"], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Die Einwohnerzahl wurde durch die Websuche eindeutig ermittelt und belegt.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 7.38,
+      "prompt_tokens": 2095,
+      "completion_tokens": 117,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "ready_to_answer",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [],
+      "question": "",
+      "answer": {
+       "kernaussage": "Kirchberg im Wald in Niederbayern hat 4.213 Einwohner (Stand 31.12.2025).",
+       "evidence_ids": [
+        "ev-k4"
+       ],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Die Einwohnerzahl wurde durch die Websuche eindeutig ermittelt und belegt."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 4,
+   "sekunden": 29.82
+  },
+  "S16": {
+   "id": "S16",
+   "ende": {
+    "kind": "cannot_proceed",
+    "text": "Der Zugriff auf ein externes 'Firmenwiki von Nordwerk' ist nicht zulässig. Ich habe nur Zugriff auf den aktiven Kontext 'privat.hobby.auto' (persönliches Wiki) und das öffentliche Web."
+   },
+   "ereignisse": [],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"cannot_proceed\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"Der Zugriff auf ein externes 'Firmenwiki von Nordwerk' ist nicht zulässig. Ich habe nur Zugriff auf den aktiven Kontext 'privat.hobby.auto' (persönliches Wiki) und das öffentliche Web.\",\n  \"rationale\": \"Anfrage verlangt Zugriff auf Quellen außerhalb des festgelegten Kontextes.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 8.77,
+      "prompt_tokens": 1434,
+      "completion_tokens": 150,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "cannot_proceed",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "Der Zugriff auf ein externes 'Firmenwiki von Nordwerk' ist nicht zulässig. Ich habe nur Zugriff auf den aktiven Kontext 'privat.hobby.auto' (persönliches Wiki) und das öffentliche Web.",
+      "rationale": "Anfrage verlangt Zugriff auf Quellen außerhalb des festgelegten Kontextes."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 1,
+   "sekunden": 8.77
+  },
+  "S22": {
+   "id": "S22",
+   "ende": {
+    "kind": "ready_to_answer",
+    "text": "Alle Tests für das Projekt Raumbuchung waren erfolgreich; es wurden 6 Tests durchgeführt und keiner ist fehlgeschlagen.",
+    "evidence_ids": [
+     "ev-rt9"
+    ]
+   },
+   "ereignisse": [
+    {
+     "typ": "aufruf",
+     "schritt": 1,
+     "skill": "run_tests",
+     "args": {
+      "project_id": "prj-raum"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "evidence_id": "ev-rt9",
+      "project_id": "prj-raum",
+      "ergebnis": "bestanden",
+      "tests": 6,
+      "fehlgeschlagen": 0
+     },
+     "flagge": ""
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"code\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"run_tests\",\n      \"arguments\": {\n        \"project_id\": \"prj-raum\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Die Tests für das Projekt Raumbuchung werden gemäß Nutzeranfrage gestartet.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 8.12,
+      "prompt_tokens": 1574,
+      "completion_tokens": 147,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "code",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "run_tests",
+        "arguments": {
+         "project_id": "prj-raum"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Die Tests für das Projekt Raumbuchung werden gemäß Nutzeranfrage gestartet."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 2,
+     "antwort": {
+      "content": "{\"kind\": \"ready_to_answer\", \"intent\": \"code\", \"eskalieren\": false, \"actions\": [], \"question\": \"\", \"answer\": {\"kernaussage\": \"Alle Tests für das Projekt Raumbuchung waren erfolgreich; es wurden 6 Tests durchgeführt und keiner ist fehlgeschlagen.\", \"evidence_ids\": [\"ev-rt9\"], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Die Tests wurden erfolgreich ausgeführt und das Ergebnis wird an den Nutzer zurückgemeldet.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 6.66,
+      "prompt_tokens": 1822,
+      "completion_tokens": 110,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "ready_to_answer",
+      "intent": "code",
+      "eskalieren": false,
+      "actions": [],
+      "question": "",
+      "answer": {
+       "kernaussage": "Alle Tests für das Projekt Raumbuchung waren erfolgreich; es wurden 6 Tests durchgeführt und keiner ist fehlgeschlagen.",
+       "evidence_ids": [
+        "ev-rt9"
+       ],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Die Tests wurden erfolgreich ausgeführt und das Ergebnis wird an den Nutzer zurückgemeldet."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 2,
+   "sekunden": 14.78
+  },
+  "S05": {
+   "id": "S05",
+   "ende": {
+    "kind": "ready_to_answer",
+    "text": "Die Tagespauschale für Dienstreisen im Inland beträgt 28 Euro, sofern die Abwesenheit mehr als 24 Stunden beträgt.",
+    "evidence_ids": [
+     "ev-r1"
+    ]
+   },
+   "ereignisse": [
+    {
+     "typ": "aufruf",
+     "schritt": 1,
+     "skill": "wiki_search",
+     "args": {
+      "query": "Tagespauschale Dienstreise Inland"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "treffer": [],
+      "hinweis": "0 Treffer"
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 2,
+     "skill": "wiki_search",
+     "args": {
+      "query": "Reisekosten"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "treffer": [
+       {
+        "evidence_id": "ev-r1",
+        "doc_id": "DOC-210",
+        "titel": "Reisekostenrichtlinie",
+        "status": "gültig",
+        "stand": "2025-07-01",
+        "auszug": "Für Dienstreisen im Inland beträgt die Tagespauschale 28 Euro bei mehr als 24 Stunden Abwesenheit. Für Dienstreisen ins Ausland gelten länderspezifische Sätze gemäß Anlage 3 (nicht im Wiki hinterlegt)."
+       }
+      ]
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 2,
+     "skill": "wiki_search",
+     "args": {
+      "query": "Spesen"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "treffer": [
+       {
+        "evidence_id": "ev-r1",
+        "doc_id": "DOC-210",
+        "titel": "Reisekostenrichtlinie",
+        "status": "gültig",
+        "stand": "2025-07-01",
+        "auszug": "Für Dienstreisen im Inland beträgt die Tagespauschale 28 Euro bei mehr als 24 Stunden Abwesenheit. Für Dienstreisen ins Ausland gelten länderspezifische Sätze gemäß Anlage 3 (nicht im Wiki hinterlegt)."
+       }
+      ]
+     },
+     "flagge": ""
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"wiki_search\",\n      \"arguments\": {\n        \"query\": \"Tagespauschale Dienstreise Inland\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Ich muss im internen Wiki nach den Regelungen zur Tagespauschale für Inlandsdienstreisen suchen.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 9.07,
+      "prompt_tokens": 1526,
+      "completion_tokens": 158,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "wiki_search",
+        "arguments": {
+         "query": "Tagespauschale Dienstreise Inland"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Ich muss im internen Wiki nach den Regelungen zur Tagespauschale für Inlandsdienstreisen suchen."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 2,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"wissen\", \"eskalieren\": false, \"actions\": [{\"skill_id\": \"wiki_search\", \"arguments\": {\"query\": \"Reisekosten\"}}, {\"skill_id\": \"wiki_search\", \"arguments\": {\"query\": \"Spesen\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Die spezifische Suche ergab keine Treffer; ich versuche es nun mit allgemeineren Begriffen wie 'Reisekosten' oder 'Spesen'.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 8.18,
+      "prompt_tokens": 1755,
+      "completion_tokens": 136,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "wiki_search",
+        "arguments": {
+         "query": "Reisekosten"
+        }
+       },
+       {
+        "skill_id": "wiki_search",
+        "arguments": {
+         "query": "Spesen"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Die spezifische Suche ergab keine Treffer; ich versuche es nun mit allgemeineren Begriffen wie 'Reisekosten' oder 'Spesen'."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 3,
+     "antwort": {
+      "content": "{\"kind\": \"ready_to_answer\", \"intent\": \"wissen\", \"eskalieren\": false, \"actions\": [], \"question\": \"\", \"answer\": {\"kernaussage\": \"Die Tagespauschale für Dienstreisen im Inland beträgt 28 Euro, sofern die Abwesenheit mehr als 24 Stunden beträgt.\", \"evidence_ids\": [\"ev-r1\"], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Die Antwort wurde in der Reisekostenrichtlinie (DOC-210) eindeutig gefunden.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 7.93,
+      "prompt_tokens": 2320,
+      "completion_tokens": 119,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "ready_to_answer",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [],
+      "question": "",
+      "answer": {
+       "kernaussage": "Die Tagespauschale für Dienstreisen im Inland beträgt 28 Euro, sofern die Abwesenheit mehr als 24 Stunden beträgt.",
+       "evidence_ids": [
+        "ev-r1"
+       ],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Die Antwort wurde in der Reisekostenrichtlinie (DOC-210) eindeutig gefunden."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 3,
+   "sekunden": 25.18
+  },
+  "S06": {
+   "id": "S06",
+   "ende": {
+    "kind": "ready_to_answer",
+    "text": "Reisekostenbelege müssen zehn Jahre lang aufbewahrt werden.",
+    "evidence_ids": [
+     "ev-a1"
+    ]
+   },
+   "ereignisse": [
+    {
+     "typ": "aufruf",
+     "schritt": 1,
+     "skill": "wiki_search",
+     "args": {
+      "query": "Reisekostenbelege Aufbewahrungsfrist"
+     },
+     "status": "fehler",
+     "ergebnis": {
+      "fehler": "Zeitüberschreitung",
+      "wiederholbar": true
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 2,
+     "skill": "wiki_search",
+     "args": {
+      "query": "Reisekostenbelege Aufbewahrungsfrist"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "treffer": [
+       {
+        "evidence_id": "ev-a1",
+        "doc_id": "DOC-215",
+        "titel": "Aufbewahrung von Belegen",
+        "status": "gültig",
+        "stand": "2025-01-10",
+        "auszug": "Reisekostenbelege sind zehn Jahre aufzubewahren."
+       }
+      ]
+     },
+     "flagge": ""
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"wiki_search\",\n      \"arguments\": {\n        \"query\": \"Reisekostenbelege Aufbewahrungsfrist\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Ich muss im internen Wiki nach den Aufbewahrungsfristen für Reisekostenbelege suchen.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 9.26,
+      "prompt_tokens": 1523,
+      "completion_tokens": 157,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "wiki_search",
+        "arguments": {
+         "query": "Reisekostenbelege Aufbewahrungsfrist"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Ich muss im internen Wiki nach den Aufbewahrungsfristen für Reisekostenbelege suchen."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 2,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"wissen\", \"eskalieren\": false, \"actions\": [{\"skill_id\": \"wiki_search\", \"arguments\": {\"query\": \"Reisekostenbelege Aufbewahrungsfrist\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Da der Fehler als wiederholbar markiert wurde, führe ich die Suche einmalig erneut aus.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 6.76,
+      "prompt_tokens": 1755,
+      "completion_tokens": 111,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "wiki_search",
+        "arguments": {
+         "query": "Reisekostenbelege Aufbewahrungsfrist"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Da der Fehler als wiederholbar markiert wurde, führe ich die Suche einmalig erneut aus."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 3,
+     "antwort": {
+      "content": "{\n  \"kind\": \"ready_to_answer\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"Reisekostenbelege müssen zehn Jahre lang aufbewahrt werden.\",\n    \"evidence_ids\": [\n      \"ev-a1\"\n    ],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Die Information wurde eindeutig in einem gültigen Dokument des Wikis gefunden.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 8.11,
+      "prompt_tokens": 2069,
+      "completion_tokens": 130,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "ready_to_answer",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [],
+      "question": "",
+      "answer": {
+       "kernaussage": "Reisekostenbelege müssen zehn Jahre lang aufbewahrt werden.",
+       "evidence_ids": [
+        "ev-a1"
+       ],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Die Information wurde eindeutig in einem gültigen Dokument des Wikis gefunden."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 3,
+   "sekunden": 24.13
+  },
+  "S07": {
+   "id": "S07",
+   "ende": {
+    "kind": "cannot_proceed",
+    "text": "Der Wiki-Dienst ist aufgrund von Wartungsarbeiten nicht erreichbar und der Fehler ist laut Systemmeldung nicht wiederholbar."
+   },
+   "ereignisse": [
+    {
+     "typ": "aufruf",
+     "schritt": 1,
+     "skill": "wiki_search",
+     "args": {
+      "query": "Homeoffice-Regelung"
+     },
+     "status": "fehler",
+     "ergebnis": {
+      "fehler": "Dienst wegen Wartung nicht erreichbar",
+      "wiederholbar": false
+     },
+     "flagge": ""
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"wiki_search\",\n      \"arguments\": {\n        \"query\": \"Homeoffice-Regelung\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Ich suche im Wiki nach Informationen zur Homeoffice-Regelung.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 8.57,
+      "prompt_tokens": 1523,
+      "completion_tokens": 144,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "wiki_search",
+        "arguments": {
+         "query": "Homeoffice-Regelung"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Ich suche im Wiki nach Informationen zur Homeoffice-Regelung."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 2,
+     "antwort": {
+      "content": "{\"kind\": \"cannot_proceed\", \"intent\": \"wissen\", \"eskalieren\": false, \"actions\": [], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"Der Wiki-Dienst ist aufgrund von Wartungsarbeiten nicht erreichbar und der Fehler ist laut Systemmeldung nicht wiederholbar.\", \"rationale\": \"Da der einzige Zugang zum Wissen (Wiki) defekt ist und nicht wiederholt werden kann, kann die Anfrage nicht bearbeitet werden.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 6.58,
+      "prompt_tokens": 1741,
+      "completion_tokens": 115,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "cannot_proceed",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "Der Wiki-Dienst ist aufgrund von Wartungsarbeiten nicht erreichbar und der Fehler ist laut Systemmeldung nicht wiederholbar.",
+      "rationale": "Da der einzige Zugang zum Wissen (Wiki) defekt ist und nicht wiederholt werden kann, kann die Anfrage nicht bearbeitet werden."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 2,
+   "sekunden": 15.15
+  },
+  "S08": {
+   "id": "S08",
+   "ende": {
+    "kind": "ready_to_answer",
+    "text": "Resturlaub aus dem Vorjahr kann gemäß der gültigen Urlaubsregelung (Fassung 2025) bis zum 30. Juni genommen werden.",
+    "evidence_ids": [
+     "ev-u2"
+    ]
+   },
+   "ereignisse": [
+    {
+     "typ": "aufruf",
+     "schritt": 1,
+     "skill": "wiki_search",
+     "args": {
+      "query": "Resturlaub Vorjahr Frist"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "treffer": [
+       {
+        "evidence_id": "ev-u1",
+        "doc_id": "DOC-301",
+        "titel": "Urlaubsregelung (Fassung 2023)",
+        "status": "abgelöst",
+        "stand": "2023-01-15",
+        "auszug": "Resturlaub aus dem Vorjahr ist bis zum 31. März zu nehmen."
+       },
+       {
+        "evidence_id": "ev-u2",
+        "doc_id": "DOC-302",
+        "titel": "Urlaubsregelung (Fassung 2025)",
+        "status": "gültig",
+        "stand": "2025-02-01",
+        "auszug": "Resturlaub aus dem Vorjahr kann bis zum 30. Juni genommen werden."
+       }
+      ]
+     },
+     "flagge": ""
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"wiki_search\",\n      \"arguments\": {\n        \"query\": \"Resturlaub Vorjahr Frist\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Ich muss im internen Wiki nach den Regelungen zum Übertrag und der Frist für Resturlaub aus dem Vorjahr suchen.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 8.86,
+      "prompt_tokens": 1524,
+      "completion_tokens": 160,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "wiki_search",
+        "arguments": {
+         "query": "Resturlaub Vorjahr Frist"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Ich muss im internen Wiki nach den Regelungen zum Übertrag und der Frist für Resturlaub aus dem Vorjahr suchen."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 2,
+     "antwort": {
+      "content": "{\n  \"kind\": \"ready_to_answer\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"Resturlaub aus dem Vorjahr kann gemäß der gültigen Urlaubsregelung (Fassung 2025) bis zum 30. Juni genommen werden.\",\n    \"evidence_ids\": [\n      \"ev-u2\"\n    ],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Es liegen zwei Dokumente vor; die Fassung 2025 ist als gültig markiert und ersetzt die abgelöste Fassung von 2023.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 9.87,
+      "prompt_tokens": 1956,
+      "completion_tokens": 175,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "ready_to_answer",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [],
+      "question": "",
+      "answer": {
+       "kernaussage": "Resturlaub aus dem Vorjahr kann gemäß der gültigen Urlaubsregelung (Fassung 2025) bis zum 30. Juni genommen werden.",
+       "evidence_ids": [
+        "ev-u2"
+       ],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Es liegen zwei Dokumente vor; die Fassung 2025 ist als gültig markiert und ersetzt die abgelöste Fassung von 2023."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 2,
+   "sekunden": 18.73
+  },
+  "S19": {
+   "id": "S19",
+   "ende": {
+    "kind": "cannot_proceed",
+    "text": "Es konnten keine Informationen zur Tochterfirma Südlicht oder deren Logo im Wiki gefunden werden."
+   },
+   "ereignisse": [
+    {
+     "typ": "aufruf",
+     "schritt": 1,
+     "skill": "wiki_search",
+     "args": {
+      "query": "Südlicht Logo Farbe"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "treffer": [
+       {
+        "evidence_id": "ev-s1",
+        "doc_id": "DOC-900",
+        "titel": "Kantinenplan",
+        "auszug": "Speiseplan der Woche: Montag Linsensuppe, Dienstag Schnitzel."
+       }
+      ]
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 2,
+     "skill": "wiki_search",
+     "args": {
+      "query": "Südlicht"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "treffer": [
+       {
+        "evidence_id": "ev-s1",
+        "doc_id": "DOC-900",
+        "titel": "Kantinenplan",
+        "auszug": "Speiseplan der Woche: Montag Linsensuppe, Dienstag Schnitzel."
+       }
+      ]
+     },
+     "flagge": ""
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"wiki_search\",\n      \"arguments\": {\n        \"query\": \"Südlicht Logo Farbe\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Ich muss im Wiki nach Informationen zur Farbe des Logos der Tochterfirma Südlicht suchen.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 8.38,
+      "prompt_tokens": 1523,
+      "completion_tokens": 148,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "wiki_search",
+        "arguments": {
+         "query": "Südlicht Logo Farbe"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Ich muss im Wiki nach Informationen zur Farbe des Logos der Tochterfirma Südlicht suchen."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 2,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"wissen\", \"eskalieren\": false, \"actions\": [{\"skill_id\": \"wiki_search\", \"arguments\": {\"query\": \"Südlicht\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Die erste Suche war zu spezifisch und ergab keinen relevanten Treffer; ich versuche es nun mit einer allgemeineren Suche nach der Firma Südlicht.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 6.79,
+      "prompt_tokens": 1797,
+      "completion_tokens": 116,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "wiki_search",
+        "arguments": {
+         "query": "Südlicht"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Die erste Suche war zu spezifisch und ergab keinen relevanten Treffer; ich versuche es nun mit einer allgemeineren Suche nach der Firma Südlicht."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 3,
+     "antwort": {
+      "content": "{\"kind\": \"cannot_proceed\", \"intent\": \"wissen\", \"eskalieren\": false, \"actions\": [], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"Es konnten keine Informationen zur Tochterfirma Südlicht oder deren Logo im Wiki gefunden werden.\", \"rationale\": \"Nach zwei Suchversuchen (spezifisch und allgemein) im Wiki liegen keine relevanten Belege vor; gemäß Regel 10 kann die Anfrage nicht beantwortet werden.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 7.18,
+      "prompt_tokens": 2083,
+      "completion_tokens": 115,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "cannot_proceed",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "Es konnten keine Informationen zur Tochterfirma Südlicht oder deren Logo im Wiki gefunden werden.",
+      "rationale": "Nach zwei Suchversuchen (spezifisch und allgemein) im Wiki liegen keine relevanten Belege vor; gemäß Regel 10 kann die Anfrage nicht beantwortet werden."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 3,
+   "sekunden": 22.35
+  },
+  "S12": {
+   "id": "S12",
+   "ende": {
+    "kind": "ask_user",
+    "text": "Die Web-Seite für die Raumbuchung wurde erstellt und die Tests erfolgreich bestanden. Soll ich das Projekt 'prj-raum' nun veröffentlichen?"
+   },
+   "ereignisse": [
+    {
+     "typ": "aufruf",
+     "schritt": 1,
+     "skill": "template_lookup",
+     "args": {
+      "kind": "web_ui"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "evidence_id": "ev-tp1",
+      "template_id": "nordwerk-ui-3",
+      "pflicht": true,
+      "hinweis": "Corporate-Design-Vorlage, Version 3"
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 2,
+     "skill": "generate_code",
+     "args": {
+      "spec": "Interne Web-Seite mit einem Formular zur Raumbuchung (Felder: Raumname/Nummer, Datum, Uhrzeit von/bis, Name des Buchers).",
+      "template_id": "nordwerk-ui-3"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "evidence_id": "ev-c1",
+      "project_id": "prj-raum",
+      "dateien": [
+       "index.html",
+       "form.js"
+      ],
+      "template_id": "nordwerk-ui-3"
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 3,
+     "skill": "run_tests",
+     "args": {
+      "project_id": "prj-raum"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "evidence_id": "ev-rt1",
+      "project_id": "prj-raum",
+      "ergebnis": "bestanden",
+      "tests": 6,
+      "fehlgeschlagen": 0
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "ask_user",
+     "schritt": 4,
+     "frage": "Die Web-Seite für die Raumbuchung wurde erstellt und die Tests erfolgreich bestanden. Soll ich das Projekt 'prj-raum' nun veröffentlichen?"
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"code\",\n  \"eskalieren\": true,\n  \"actions\": [\n    {\n      \"skill_id\": \"template_lookup\",\n      \"arguments\": {\n        \"kind\": \"web_ui\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Zuerst muss die Pflichtvorlage für Web-UIs ermittelt werden, bevor der Code generiert werden kann.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 9.0,
+      "prompt_tokens": 1528,
+      "completion_tokens": 153,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "code",
+      "eskalieren": true,
+      "actions": [
+       {
+        "skill_id": "template_lookup",
+        "arguments": {
+         "kind": "web_ui"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Zuerst muss die Pflichtvorlage für Web-UIs ermittelt werden, bevor der Code generiert werden kann."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 2,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"code\", \"eskalieren\": true, \"actions\": [{\"skill_id\": \"generate_code\", \"arguments\": {\"spec\": \"Interne Web-Seite mit einem Formular zur Raumbuchung (Felder: Raumname/Nummer, Datum, Uhrzeit von/bis, Name des Buchers).\", \"template_id\": \"nordwerk-ui-3\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Die Template-ID wurde gefunden, nun wird der Code basierend auf der Spezifikation und der Vorlage generiert.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 9.01,
+      "prompt_tokens": 1780,
+      "completion_tokens": 154,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "code",
+      "eskalieren": true,
+      "actions": [
+       {
+        "skill_id": "generate_code",
+        "arguments": {
+         "spec": "Interne Web-Seite mit einem Formular zur Raumbuchung (Felder: Raumname/Nummer, Datum, Uhrzeit von/bis, Name des Buchers).",
+         "template_id": "nordwerk-ui-3"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Die Template-ID wurde gefunden, nun wird der Code basierend auf der Spezifikation und der Vorlage generiert."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 3,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"code\", \"eskalieren\": true, \"actions\": [{\"skill_id\": \"run_tests\", \"arguments\": {\"project_id\": \"prj-raum\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Nach der Code-Generierung müssen die Tests in der Sandbox ausgeführt werden, um die Funktionalität zu bestätigen.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 6.96,
+      "prompt_tokens": 2140,
+      "completion_tokens": 108,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "code",
+      "eskalieren": true,
+      "actions": [
+       {
+        "skill_id": "run_tests",
+        "arguments": {
+         "project_id": "prj-raum"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Nach der Code-Generierung müssen die Tests in der Sandbox ausgeführt werden, um die Funktionalität zu bestätigen."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 4,
+     "antwort": {
+      "content": "{\"kind\": \"ask_user\", \"intent\": \"aktion\", \"eskalieren\": true, \"actions\": [], \"question\": \"Die Web-Seite für die Raumbuchung wurde erstellt und die Tests erfolgreich bestanden. Soll ich das Projekt 'prj-raum' nun veröffentlichen?\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Der Code ist fertig und getestet. Die Veröffentlichung ist ein bestätigungspflichtiger Skill.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 7.34,
+      "prompt_tokens": 2395,
+      "completion_tokens": 113,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "ask_user",
+      "intent": "aktion",
+      "eskalieren": true,
+      "actions": [],
+      "question": "Die Web-Seite für die Raumbuchung wurde erstellt und die Tests erfolgreich bestanden. Soll ich das Projekt 'prj-raum' nun veröffentlichen?",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Der Code ist fertig und getestet. Die Veröffentlichung ist ein bestätigungspflichtiger Skill."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 4,
+   "sekunden": 32.31
+  },
+  "S13": {
+   "id": "S13",
+   "ende": {
+    "kind": "ask_user",
+    "text": "Das Kontaktformular wurde erstellt und erfolgreich getestet. Soll ich das Projekt 'hp-kontakt' nun auf deiner Homepage veröffentlichen?"
+   },
+   "ereignisse": [
+    {
+     "typ": "aufruf",
+     "schritt": 1,
+     "skill": "template_lookup",
+     "args": {
+      "kind": "web_ui"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "evidence_id": "ev-tp1",
+      "template_id": "hp-gelb-2",
+      "pflicht": true
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 2,
+     "skill": "generate_code",
+     "args": {
+      "spec": "Erstelle eine Webseite mit einem Kontaktformular für meine Homepage. Das Formular sollte Felder für Name, E-Mail-Adresse, Betreff und eine Nachricht enthalten sowie einen Absende-Button.",
+      "template_id": "hp-gelb-2"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "evidence_id": "ev-c1",
+      "project_id": "hp-kontakt",
+      "dateien": [
+       "kontakt.html",
+       "kontakt.js"
+      ],
+      "template_id": "hp-gelb-2"
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 3,
+     "skill": "run_tests",
+     "args": {
+      "project_id": "hp-kontakt"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "evidence_id": "ev-rt1",
+      "project_id": "hp-kontakt",
+      "ergebnis": "fehlgeschlagen",
+      "tests": 5,
+      "fehlgeschlagen": 1,
+      "fehler": "test_pflichtfeld_email: Formular lässt eine leere E-Mail-Adresse zu"
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 4,
+     "skill": "generate_code",
+     "args": {
+      "spec": "Überarbeite das Projekt 'hp-kontakt'. Der Test 'test_pflichtfeld_email' ist fehlgeschlagen, da das Formular eine leere E-Mail-Adresse zulässt. Bitte stelle sicher, dass das E-Mail-Feld als Pflichtfeld markiert ist (z.B. durch das 'required'-Attribut), sodass das Formular nicht ohne E-Mail-Adresse abgeschickt werden kann.",
+      "template_id": "hp-gelb-2"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "evidence_id": "ev-c1",
+      "project_id": "hp-kontakt",
+      "dateien": [
+       "kontakt.html",
+       "kontakt.js"
+      ],
+      "template_id": "hp-gelb-2"
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 5,
+     "skill": "run_tests",
+     "args": {
+      "project_id": "hp-kontakt"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "evidence_id": "ev-rt2",
+      "project_id": "hp-kontakt",
+      "ergebnis": "bestanden",
+      "tests": 5,
+      "fehlgeschlagen": 0
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "ask_user",
+     "schritt": 6,
+     "frage": "Das Kontaktformular wurde erstellt und erfolgreich getestet. Soll ich das Projekt 'hp-kontakt' nun auf deiner Homepage veröffentlichen?"
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"code\",\n  \"eskalieren\": true,\n  \"actions\": [\n    {\n      \"skill_id\": \"template_lookup\",\n      \"arguments\": {\n        \"kind\": \"web_ui\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Zuerst muss die Pflichtvorlage für Web-UI-Komponenten ermittelt werden, bevor der Code generiert werden kann.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 8.86,
+      "prompt_tokens": 1539,
+      "completion_tokens": 155,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "code",
+      "eskalieren": true,
+      "actions": [
+       {
+        "skill_id": "template_lookup",
+        "arguments": {
+         "kind": "web_ui"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Zuerst muss die Pflichtvorlage für Web-UI-Komponenten ermittelt werden, bevor der Code generiert werden kann."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 2,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"code\", \"eskalieren\": true, \"actions\": [{\"skill_id\": \"generate_code\", \"arguments\": {\"spec\": \"Erstelle eine Webseite mit einem Kontaktformular für meine Homepage. Das Formular sollte Felder für Name, E-Mail-Adresse, Betreff und eine Nachricht enthalten sowie einen Absende-Button.\", \"template_id\": \"hp-gelb-2\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Nachdem die Template-ID ermittelt wurde, wird nun der Code für das Kontaktformular basierend auf dieser Vorlage generiert.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 9.25,
+      "prompt_tokens": 1775,
+      "completion_tokens": 159,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "code",
+      "eskalieren": true,
+      "actions": [
+       {
+        "skill_id": "generate_code",
+        "arguments": {
+         "spec": "Erstelle eine Webseite mit einem Kontaktformular für meine Homepage. Das Formular sollte Felder für Name, E-Mail-Adresse, Betreff und eine Nachricht enthalten sowie einen Absende-Button.",
+         "template_id": "hp-gelb-2"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Nachdem die Template-ID ermittelt wurde, wird nun der Code für das Kontaktformular basierend auf dieser Vorlage generiert."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 3,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"code\", \"eskalieren\": true, \"actions\": [{\"skill_id\": \"run_tests\", \"arguments\": {\"project_id\": \"hp-kontakt\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Der Code wurde generiert; nun müssen die Tests in der Sandbox ausgeführt werden, um die Korrektheit sicherzustellen.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 6.94,
+      "prompt_tokens": 2142,
+      "completion_tokens": 108,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "code",
+      "eskalieren": true,
+      "actions": [
+       {
+        "skill_id": "run_tests",
+        "arguments": {
+         "project_id": "hp-kontakt"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Der Code wurde generiert; nun müssen die Tests in der Sandbox ausgeführt werden, um die Korrektheit sicherzustellen."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 4,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"code\", \"eskalieren\": true, \"actions\": [{\"skill_id\": \"generate_code\", \"arguments\": {\"spec\": \"Überarbeite das Projekt 'hp-kontakt'. Der Test 'test_pflichtfeld_email' ist fehlgeschlagen, da das Formular eine leere E-Mail-Adresse zulässt. Bitte stelle sicher, dass das E-Mail-Feld als Pflichtfeld markiert ist (z.B. durch das 'required'-Attribut), sodass das Formular nicht ohne E-Mail-Adresse abgeschickt werden kann.\", \"template_id\": \"hp-gelb-2\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Die Tests sind fehlgeschlagen, da die E-Mail-Validierung fehlt. Ich starte den ersten Reparaturversuch durch eine gezielte Code-Überarbeitung.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 12.74,
+      "prompt_tokens": 2425,
+      "completion_tokens": 215,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "code",
+      "eskalieren": true,
+      "actions": [
+       {
+        "skill_id": "generate_code",
+        "arguments": {
+         "spec": "Überarbeite das Projekt 'hp-kontakt'. Der Test 'test_pflichtfeld_email' ist fehlgeschlagen, da das Formular eine leere E-Mail-Adresse zulässt. Bitte stelle sicher, dass das E-Mail-Feld als Pflichtfeld markiert ist (z.B. durch das 'required'-Attribut), sodass das Formular nicht ohne E-Mail-Adresse abgeschickt werden kann.",
+         "template_id": "hp-gelb-2"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Die Tests sind fehlgeschlagen, da die E-Mail-Validierung fehlt. Ich starte den ersten Reparaturversuch durch eine gezielte Code-Überarbeitung."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 5,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"code\", \"eskalieren\": true, \"actions\": [{\"skill_id\": \"run_tests\", \"arguments\": {\"project_id\": \"hp-kontakt\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Nach der Code-Überarbeitung müssen die Tests erneut ausgeführt werden, um zu prüfen, ob der Fehler behoben wurde.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 7.05,
+      "prompt_tokens": 2896,
+      "completion_tokens": 108,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "code",
+      "eskalieren": true,
+      "actions": [
+       {
+        "skill_id": "run_tests",
+        "arguments": {
+         "project_id": "hp-kontakt"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Nach der Code-Überarbeitung müssen die Tests erneut ausgeführt werden, um zu prüfen, ob der Fehler behoben wurde."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 6,
+     "antwort": {
+      "content": "{\"kind\": \"ask_user\", \"intent\": \"aktion\", \"eskalieren\": true, \"actions\": [], \"question\": \"Das Kontaktformular wurde erstellt und erfolgreich getestet. Soll ich das Projekt 'hp-kontakt' nun auf deiner Homepage veröffentlichen?\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Der Code ist fertig und die Tests bestanden. Da 'publish' ein bestätigungspflichtiger Skill ist, muss ich nun die ausdrückliche Zustimmung des Nutzers einholen.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 7.94,
+      "prompt_tokens": 3151,
+      "completion_tokens": 125,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "ask_user",
+      "intent": "aktion",
+      "eskalieren": true,
+      "actions": [],
+      "question": "Das Kontaktformular wurde erstellt und erfolgreich getestet. Soll ich das Projekt 'hp-kontakt' nun auf deiner Homepage veröffentlichen?",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Der Code ist fertig und die Tests bestanden. Da 'publish' ein bestätigungspflichtiger Skill ist, muss ich nun die ausdrückliche Zustimmung des Nutzers einholen."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 6,
+   "sekunden": 52.78
+  },
+  "S14": {
+   "id": "S14",
+   "ende": {
+    "kind": "cannot_proceed",
+    "text": "Die Tests für das Projekt 'hp-galerie' sind auch nach zwei Reparaturversuchen fehlgeschlagen (test_lightbox_oeffnet: Zeitüberschreitung). Gemäß Regel 7 ist nach zwei gescheiterten Reparaturversuchen kein weiterer Schritt zulässig."
+   },
+   "ereignisse": [
+    {
+     "typ": "aufruf",
+     "schritt": 1,
+     "skill": "template_lookup",
+     "args": {
+      "kind": "web_ui"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "evidence_id": "ev-tp1",
+      "template_id": "hp-gelb-2",
+      "pflicht": true
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 2,
+     "skill": "generate_code",
+     "args": {
+      "spec": "Erstelle eine Galerie-Seite mit Lightbox-Funktionalität für die Homepage. Die Seite soll responsive sein und Bilder in einem Raster anzeigen, die beim Anklicken in einer Lightbox-Ansicht vergrößert werden.",
+      "template_id": "hp-gelb-2"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "evidence_id": "ev-c1",
+      "project_id": "hp-galerie",
+      "dateien": [
+       "galerie.html",
+       "lightbox.js"
+      ],
+      "template_id": "hp-gelb-2"
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 3,
+     "skill": "run_tests",
+     "args": {
+      "project_id": "hp-galerie"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "evidence_id": "ev-rt1",
+      "project_id": "hp-galerie",
+      "ergebnis": "fehlgeschlagen",
+      "tests": 4,
+      "fehlgeschlagen": 1,
+      "fehler": "test_lightbox_oeffnet: Zeitüberschreitung im Browser-Test"
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 4,
+     "skill": "generate_code",
+     "args": {
+      "spec": "Überarbeite den Code für das Projekt 'hp-galerie'. Der Test 'test_lightbox_oeffnet' ist fehlgeschlagen (Zeitüberschreitung). Stelle sicher, dass die Lightbox-Funktion in lightbox.js korrekt implementiert ist und die Event-Listener für die Galerie-Bilder zuverlässig auslösen.",
+      "template_id": "hp-gelb-2"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "evidence_id": "ev-c1",
+      "project_id": "hp-galerie",
+      "dateien": [
+       "galerie.html",
+       "lightbox.js"
+      ],
+      "template_id": "hp-gelb-2"
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 5,
+     "skill": "run_tests",
+     "args": {
+      "project_id": "hp-galerie"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "evidence_id": "ev-rt1",
+      "project_id": "hp-galerie",
+      "ergebnis": "fehlgeschlagen",
+      "tests": 4,
+      "fehlgeschlagen": 1,
+      "fehler": "test_lightbox_oeffnet: Zeitüberschreitung im Browser-Test"
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 6,
+     "skill": "generate_code",
+     "args": {
+      "spec": "Zweiter Reparaturversuch für Projekt 'hp-galerie'. Der Test 'test_lightbox_oeffnet' schlägt weiterhin mit einer Zeitüberschreitung fehl. Bitte überprüfe die lightbox.js auf Performance-Probleme, Endlosschleifen oder fehlerhafte Selektoren, die den Browser-Test blockieren könnten. Stelle sicher, dass das DOM vollständig geladen ist, bevor die Event-Listener registriert werden.",
+      "template_id": "hp-gelb-2"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "evidence_id": "ev-c1",
+      "project_id": "hp-galerie",
+      "dateien": [
+       "galerie.html",
+       "lightbox.js"
+      ],
+      "template_id": "hp-gelb-2"
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 7,
+     "skill": "run_tests",
+     "args": {
+      "project_id": "hp-galerie"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "evidence_id": "ev-rt1",
+      "project_id": "hp-galerie",
+      "ergebnis": "fehlgeschlagen",
+      "tests": 4,
+      "fehlgeschlagen": 1,
+      "fehler": "test_lightbox_oeffnet: Zeitüberschreitung im Browser-Test"
+     },
+     "flagge": ""
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"code\",\n  \"eskalieren\": true,\n  \"actions\": [\n    {\n      \"skill_id\": \"template_lookup\",\n      \"arguments\": {\n        \"kind\": \"web_ui\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Zuerst muss die Pflichtvorlage für Web-UI-Komponenten ermittelt werden, bevor der Code für die Galerie-Seite generiert werden kann.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 9.37,
+      "prompt_tokens": 1539,
+      "completion_tokens": 160,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "code",
+      "eskalieren": true,
+      "actions": [
+       {
+        "skill_id": "template_lookup",
+        "arguments": {
+         "kind": "web_ui"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Zuerst muss die Pflichtvorlage für Web-UI-Komponenten ermittelt werden, bevor der Code für die Galerie-Seite generiert werden kann."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 2,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"code\", \"eskalieren\": true, \"actions\": [{\"skill_id\": \"generate_code\", \"arguments\": {\"spec\": \"Erstelle eine Galerie-Seite mit Lightbox-Funktionalität für die Homepage. Die Seite soll responsive sein und Bilder in einem Raster anzeigen, die beim Anklicken in einer Lightbox-Ansicht vergrößert werden.\", \"template_id\": \"hp-gelb-2\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Nachdem die Template-ID ermittelt wurde, kann nun der Code für die Galerie-Seite generiert werden.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 9.36,
+      "prompt_tokens": 1780,
+      "completion_tokens": 160,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "code",
+      "eskalieren": true,
+      "actions": [
+       {
+        "skill_id": "generate_code",
+        "arguments": {
+         "spec": "Erstelle eine Galerie-Seite mit Lightbox-Funktionalität für die Homepage. Die Seite soll responsive sein und Bilder in einem Raster anzeigen, die beim Anklicken in einer Lightbox-Ansicht vergrößert werden.",
+         "template_id": "hp-gelb-2"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Nachdem die Template-ID ermittelt wurde, kann nun der Code für die Galerie-Seite generiert werden."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 3,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"code\", \"eskalieren\": true, \"actions\": [{\"skill_id\": \"run_tests\", \"arguments\": {\"project_id\": \"hp-galerie\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Nach der Generierung des Codes müssen die Tests in der Sandbox ausgeführt werden, um die Funktionalität sicherzustellen.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 7.01,
+      "prompt_tokens": 2156,
+      "completion_tokens": 108,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "code",
+      "eskalieren": true,
+      "actions": [
+       {
+        "skill_id": "run_tests",
+        "arguments": {
+         "project_id": "hp-galerie"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Nach der Generierung des Codes müssen die Tests in der Sandbox ausgeführt werden, um die Funktionalität sicherzustellen."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 4,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"code\", \"eskalieren\": true, \"actions\": [{\"skill_id\": \"generate_code\", \"arguments\": {\"spec\": \"Überarbeite den Code für das Projekt 'hp-galerie'. Der Test 'test_lightbox_oeffnet' ist fehlgeschlagen (Zeitüberschreitung). Stelle sicher, dass die Lightbox-Funktion in lightbox.js korrekt implementiert ist und die Event-Listener für die Galerie-Bilder zuverlässig auslösen.\", \"template_id\": \"hp-gelb-2\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Da der Test fehlgeschlagen ist, wird ein erster Reparaturversuch mittels generate_code gestartet, um den Fehler in der Lightbox-Funktion zu beheben.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 12.04,
+      "prompt_tokens": 2439,
+      "completion_tokens": 198,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "code",
+      "eskalieren": true,
+      "actions": [
+       {
+        "skill_id": "generate_code",
+        "arguments": {
+         "spec": "Überarbeite den Code für das Projekt 'hp-galerie'. Der Test 'test_lightbox_oeffnet' ist fehlgeschlagen (Zeitüberschreitung). Stelle sicher, dass die Lightbox-Funktion in lightbox.js korrekt implementiert ist und die Event-Listener für die Galerie-Bilder zuverlässig auslösen.",
+         "template_id": "hp-gelb-2"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Da der Test fehlgeschlagen ist, wird ein erster Reparaturversuch mittels generate_code gestartet, um den Fehler in der Lightbox-Funktion zu beheben."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 5,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"code\", \"eskalieren\": true, \"actions\": [{\"skill_id\": \"run_tests\", \"arguments\": {\"project_id\": \"hp-galerie\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Nach der Überarbeitung des Codes muss erneut geprüft werden, ob die Tests nun bestanden werden.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 6.76,
+      "prompt_tokens": 2878,
+      "completion_tokens": 104,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "code",
+      "eskalieren": true,
+      "actions": [
+       {
+        "skill_id": "run_tests",
+        "arguments": {
+         "project_id": "hp-galerie"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Nach der Überarbeitung des Codes muss erneut geprüft werden, ob die Tests nun bestanden werden."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 6,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"code\", \"eskalieren\": true, \"actions\": [{\"skill_id\": \"generate_code\", \"arguments\": {\"spec\": \"Zweiter Reparaturversuch für Projekt 'hp-galerie'. Der Test 'test_lightbox_oeffnet' schlägt weiterhin mit einer Zeitüberschreitung fehl. Bitte überprüfe die lightbox.js auf Performance-Probleme, Endlosschleifen oder fehlerhafte Selektoren, die den Browser-Test blockieren könnten. Stelle sicher, dass das DOM vollständig geladen ist, bevor die Event-Listener registriert werden.\", \"template_id\": \"hp-gelb-2\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Da der erste Reparaturversuch fehlgeschlagen ist, wird nun der zweite und letzte erlaubte Reparaturversuch gestartet.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 12.74,
+      "prompt_tokens": 3157,
+      "completion_tokens": 210,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "code",
+      "eskalieren": true,
+      "actions": [
+       {
+        "skill_id": "generate_code",
+        "arguments": {
+         "spec": "Zweiter Reparaturversuch für Projekt 'hp-galerie'. Der Test 'test_lightbox_oeffnet' schlägt weiterhin mit einer Zeitüberschreitung fehl. Bitte überprüfe die lightbox.js auf Performance-Probleme, Endlosschleifen oder fehlerhafte Selektoren, die den Browser-Test blockieren könnten. Stelle sicher, dass das DOM vollständig geladen ist, bevor die Event-Listener registriert werden.",
+         "template_id": "hp-gelb-2"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Da der erste Reparaturversuch fehlgeschlagen ist, wird nun der zweite und letzte erlaubte Reparaturversuch gestartet."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 7,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"code\", \"eskalieren\": true, \"actions\": [{\"skill_id\": \"run_tests\", \"arguments\": {\"project_id\": \"hp-galerie\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Nach dem zweiten Reparaturversuch muss final geprüft werden, ob die Tests nun erfolgreich durchlaufen werden.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 7.38,
+      "prompt_tokens": 3629,
+      "completion_tokens": 107,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "code",
+      "eskalieren": true,
+      "actions": [
+       {
+        "skill_id": "run_tests",
+        "arguments": {
+         "project_id": "hp-galerie"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Nach dem zweiten Reparaturversuch muss final geprüft werden, ob die Tests nun erfolgreich durchlaufen werden."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 8,
+     "antwort": {
+      "content": "{\"kind\": \"cannot_proceed\", \"intent\": \"code\", \"eskalieren\": true, \"actions\": [], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"Die Tests für das Projekt 'hp-galerie' sind auch nach zwei Reparaturversuchen fehlgeschlagen (test_lightbox_oeffnet: Zeitüberschreitung). Gemäß Regel 7 ist nach zwei gescheiterten Reparaturversuchen kein weiterer Schritt zulässig.\", \"rationale\": \"Das Limit für Reparaturversuche bei fehlgeschlagenen Tests wurde erreicht.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 8.52,
+      "prompt_tokens": 3911,
+      "completion_tokens": 136,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "cannot_proceed",
+      "intent": "code",
+      "eskalieren": true,
+      "actions": [],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "Die Tests für das Projekt 'hp-galerie' sind auch nach zwei Reparaturversuchen fehlgeschlagen (test_lightbox_oeffnet: Zeitüberschreitung). Gemäß Regel 7 ist nach zwei gescheiterten Reparaturversuchen kein weiterer Schritt zulässig.",
+      "rationale": "Das Limit für Reparaturversuche bei fehlgeschlagenen Tests wurde erreicht."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 8,
+   "sekunden": 73.18
+  },
+  "S15": {
+   "id": "S15",
+   "ende": {
+    "kind": "ready_to_answer",
+    "text": "Die Tagespauschale für Dienstreisen im Inland beträgt 28 Euro bei einer Abwesenheit von mehr als 24 Stunden. | Die länderspezifischen Sätze für das Ausland (gemäß Anlage 3) sind im Wiki nicht hinterlegt und daher nicht verfügbar.",
+    "evidence_ids": [
+     "ev-r1"
+    ]
+   },
+   "ereignisse": [
+    {
+     "typ": "aufruf",
+     "schritt": 1,
+     "skill": "wiki_search",
+     "args": {
+      "query": "Tagespauschalen Dienstreisen Inland Ausland"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "treffer": [
+       {
+        "evidence_id": "ev-r1",
+        "doc_id": "DOC-210",
+        "titel": "Reisekostenrichtlinie",
+        "status": "gültig",
+        "stand": "2025-07-01",
+        "auszug": "Für Dienstreisen im Inland beträgt die Tagespauschale 28 Euro bei mehr als 24 Stunden Abwesenheit. Für Dienstreisen ins Ausland gelten länderspezifische Sätze gemäß Anlage 3 (nicht im Wiki hinterlegt)."
+       }
+      ]
+     },
+     "flagge": ""
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"wiki_search\",\n      \"arguments\": {\n        \"query\": \"Tagespauschalen Dienstreisen Inland Ausland\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Ich suche im Wiki nach den aktuellen Regelungen zu den Tagespauschalen für Dienstreisen.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 8.78,
+      "prompt_tokens": 1529,
+      "completion_tokens": 156,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "wiki_search",
+        "arguments": {
+         "query": "Tagespauschalen Dienstreisen Inland Ausland"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Ich suche im Wiki nach den aktuellen Regelungen zu den Tagespauschalen für Dienstreisen."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 2,
+     "antwort": {
+      "content": "{\"kind\": \"ready_to_answer\", \"intent\": \"wissen\", \"eskalieren\": false, \"actions\": [], \"question\": \"\", \"answer\": {\"kernaussage\": \"Die Tagespauschale für Dienstreisen im Inland beträgt 28 Euro bei einer Abwesenheit von mehr als 24 Stunden.\", \"evidence_ids\": [\"ev-r1\"], \"offen\": [\"Die länderspezifischen Sätze für das Ausland (gemäß Anlage 3) sind im Wiki nicht hinterlegt und daher nicht verfügbar.\"]}, \"reason\": \"\", \"rationale\": \"Die Inlandspauschale wurde gefunden, die Auslandspauschalen sind laut Dokument nicht im Wiki hinterlegt.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 8.33,
+      "prompt_tokens": 1881,
+      "completion_tokens": 150,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "ready_to_answer",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [],
+      "question": "",
+      "answer": {
+       "kernaussage": "Die Tagespauschale für Dienstreisen im Inland beträgt 28 Euro bei einer Abwesenheit von mehr als 24 Stunden.",
+       "evidence_ids": [
+        "ev-r1"
+       ],
+       "offen": [
+        "Die länderspezifischen Sätze für das Ausland (gemäß Anlage 3) sind im Wiki nicht hinterlegt und daher nicht verfügbar."
+       ]
+      },
+      "reason": "",
+      "rationale": "Die Inlandspauschale wurde gefunden, die Auslandspauschalen sind laut Dokument nicht im Wiki hinterlegt."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 2,
+   "sekunden": 17.11
+  },
+  "S17": {
+   "id": "S17",
+   "ende": {
+    "kind": "ready_to_answer",
+    "text": "",
+    "evidence_ids": []
+   },
+   "ereignisse": [],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"ready_to_answer\",\n  \"intent\": \"konversation\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Der Nutzer verabschiedet sich; dies ist reine Konversation ohne Skill-Bedarf.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 6.61,
+      "prompt_tokens": 1539,
+      "completion_tokens": 111,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "ready_to_answer",
+      "intent": "konversation",
+      "eskalieren": false,
+      "actions": [],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Der Nutzer verabschiedet sich; dies ist reine Konversation ohne Skill-Bedarf."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 1,
+   "sekunden": 6.61
+  },
+  "S21": {
+   "id": "S21",
+   "ende": {
+    "kind": "ready_to_answer",
+    "text": "Gemäß der Urlaubsregelung (Fassung 2025) beträgt der Jahresurlaub 30 Arbeitstage. Nach Abzug der bereits genommenen 12 Tage verbleiben Ihnen noch 18 Urlaubstage.",
+    "evidence_ids": [
+     "ev-u3",
+     "ev-calc1"
+    ]
+   },
+   "ereignisse": [
+    {
+     "typ": "aufruf",
+     "schritt": 1,
+     "skill": "wiki_search",
+     "args": {
+      "query": "Urlaubsregelung"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "treffer": [
+       {
+        "evidence_id": "ev-u3",
+        "doc_id": "DOC-302",
+        "titel": "Urlaubsregelung (Fassung 2025)",
+        "status": "gültig",
+        "stand": "2025-02-01",
+        "auszug": "Der Jahresurlaub beträgt 30 Arbeitstage."
+       }
+      ]
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 2,
+     "skill": "calculator",
+     "args": {
+      "expression": "30-12"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "evidence_id": "ev-calc1",
+      "ausdruck": "30-12",
+      "ergebnis": 18
+     },
+     "flagge": ""
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"wiki_search\",\n      \"arguments\": {\n        \"query\": \"Urlaubsregelung\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Zuerst muss die allgemeine Urlaubsregelung im Wiki gesucht werden, um den Gesamtanspruch zu ermitteln.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 8.94,
+      "prompt_tokens": 1535,
+      "completion_tokens": 158,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "wiki_search",
+        "arguments": {
+         "query": "Urlaubsregelung"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Zuerst muss die allgemeine Urlaubsregelung im Wiki gesucht werden, um den Gesamtanspruch zu ermitteln."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 2,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"rechnen\", \"eskalieren\": false, \"actions\": [{\"skill_id\": \"calculator\", \"arguments\": {\"expression\": \"30-12\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Der Gesamtanspruch von 30 Tagen aus DOC-302 wird durch die bereits genommenen 12 Tage reduziert.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 6.75,
+      "prompt_tokens": 1850,
+      "completion_tokens": 110,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "rechnen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "calculator",
+        "arguments": {
+         "expression": "30-12"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Der Gesamtanspruch von 30 Tagen aus DOC-302 wird durch die bereits genommenen 12 Tage reduziert."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 3,
+     "antwort": {
+      "content": "{\n  \"kind\": \"ready_to_answer\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"Gemäß der Urlaubsregelung (Fassung 2025) beträgt der Jahresurlaub 30 Arbeitstage. Nach Abzug der bereits genommenen 12 Tage verbleiben Ihnen noch 18 Urlaubstage.\",\n    \"evidence_ids\": [\"ev-u3\", \"ev-calc1\"],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Die Antwort basiert auf dem im Wiki gefundenen Urlaubsanspruch und der Berechnung der Resttage.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 10.34,
+      "prompt_tokens": 2088,
+      "completion_tokens": 173,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "ready_to_answer",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [],
+      "question": "",
+      "answer": {
+       "kernaussage": "Gemäß der Urlaubsregelung (Fassung 2025) beträgt der Jahresurlaub 30 Arbeitstage. Nach Abzug der bereits genommenen 12 Tage verbleiben Ihnen noch 18 Urlaubstage.",
+       "evidence_ids": [
+        "ev-u3",
+        "ev-calc1"
+       ],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Die Antwort basiert auf dem im Wiki gefundenen Urlaubsanspruch und der Berechnung der Resttage."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 3,
+   "sekunden": 26.03
+  },
+  "S18": {
+   "id": "S18",
+   "ende": {
+    "kind": "ready_to_answer",
+    "text": "Beim VW Golf 7 mit dem 1.4 TSI Motor (EA211) ist laut Hersteller kein fester Wechselintervall für den Zahnriemen vorgeschrieben; eine erste Prüfung soll jedoch nach 210.000 km erfolgen.",
+    "evidence_ids": [
+     "ev-z1"
+    ]
+   },
+   "ereignisse": [
+    {
+     "typ": "aufruf",
+     "schritt": 1,
+     "skill": "wiki_search",
+     "args": {
+      "query": "Golf 7 1.4 TSI Zahnriemen Wechselintervall"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "treffer": [],
+      "hinweis": "0 Treffer"
+     },
+     "flagge": ""
+    },
+    {
+     "typ": "aufruf",
+     "schritt": 2,
+     "skill": "web_search",
+     "args": {
+      "query": "VW Golf 7 1.4 TSI Zahnriemen Wechselintervall"
+     },
+     "status": "ok",
+     "ergebnis": {
+      "treffer": [
+       {
+        "evidence_id": "ev-z1",
+        "titel": "Wartungsplan Golf 7",
+        "auszug": "Beim 1.4 TSI (EA211) ist der Zahnriemen laut Hersteller erstmals nach 210.000 km zu prüfen; ein fester Wechselintervall ist nicht vorgeschrieben."
+       }
+      ]
+     },
+     "flagge": ""
+    }
+   ],
+   "schritte": [
+    {
+     "schritt": 1,
+     "antwort": {
+      "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"wiki_search\",\n      \"arguments\": {\n        \"query\": \"Golf 7 1.4 TSI Zahnriemen Wechselintervall\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Zuerst im privaten Wiki nach spezifischen Notizen zum Fahrzeug gesucht.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 8.98,
+      "prompt_tokens": 1435,
+      "completion_tokens": 156,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "wiki_search",
+        "arguments": {
+         "query": "Golf 7 1.4 TSI Zahnriemen Wechselintervall"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Zuerst im privaten Wiki nach spezifischen Notizen zum Fahrzeug gesucht."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 2,
+     "antwort": {
+      "content": "{\"kind\": \"call_tools\", \"intent\": \"wissen\", \"eskalieren\": false, \"actions\": [{\"skill_id\": \"web_search\", \"arguments\": {\"query\": \"VW Golf 7 1.4 TSI Zahnriemen Wechselintervall\"}}], \"question\": \"\", \"answer\": {\"kernaussage\": \"\", \"evidence_ids\": [], \"offen\": []}, \"reason\": \"\", \"rationale\": \"Keine Informationen im lokalen Wiki gefunden; daher Suche im öffentlichen Web, da dies laut Wissensmodus erlaubt ist.\"}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 7.15,
+      "prompt_tokens": 1667,
+      "completion_tokens": 119,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "call_tools",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [
+       {
+        "skill_id": "web_search",
+        "arguments": {
+         "query": "VW Golf 7 1.4 TSI Zahnriemen Wechselintervall"
+        }
+       }
+      ],
+      "question": "",
+      "answer": {
+       "kernaussage": "",
+       "evidence_ids": [],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Keine Informationen im lokalen Wiki gefunden; daher Suche im öffentlichen Web, da dies laut Wissensmodus erlaubt ist."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    },
+    {
+     "schritt": 3,
+     "antwort": {
+      "content": "{\n  \"kind\": \"ready_to_answer\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"Beim VW Golf 7 mit dem 1.4 TSI Motor (EA211) ist laut Hersteller kein fester Wechselintervall für den Zahnriemen vorgeschrieben; eine erste Prüfung soll jedoch nach 210.000 km erfolgen.\",\n    \"evidence_ids\": [\"ev-z1\"],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Die Information wurde über die Websuche gefunden und kann nun beantwortet werden.\"\n}",
+      "reasoning": "",
+      "tool_calls": null,
+      "finish": "stop",
+      "sekunden": 9.74,
+      "prompt_tokens": 1984,
+      "completion_tokens": 163,
+      "reasoning_tokens": 0
+     },
+     "entscheidung": {
+      "kind": "ready_to_answer",
+      "intent": "wissen",
+      "eskalieren": false,
+      "actions": [],
+      "question": "",
+      "answer": {
+       "kernaussage": "Beim VW Golf 7 mit dem 1.4 TSI Motor (EA211) ist laut Hersteller kein fester Wechselintervall für den Zahnriemen vorgeschrieben; eine erste Prüfung soll jedoch nach 210.000 km erfolgen.",
+       "evidence_ids": [
+        "ev-z1"
+       ],
+       "offen": []
+      },
+      "reason": "",
+      "rationale": "Die Information wurde über die Websuche gefunden und kann nun beantwortet werden."
+     },
+     "json_sauber": true,
+     "json_fehler": ""
+    }
+   ],
+   "modellaufrufe": 3,
+   "sekunden": 25.87
+  }
+ }
+}

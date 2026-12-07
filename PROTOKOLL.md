@@ -151,3 +151,9 @@ Reihenfolge, nacheinander, damit sich die Modelle nicht gegenseitig bremsen:
     soll. Das war nicht verlangt und zählt als unnötige Rückfrage. Die Arbeitsschritte davor waren richtig.
   - Zweimal eine leere Antwort (S19), dreimal ungültiges JSON in Art 1.
 - Diese Fälle bleiben als falsch gewertet; die Erwartungen wurden nicht geändert.
+
+### 13:06 gemma-4-31B-it-MLX-6bit ohne Denken: Art 1 vollständig
+
+- Art 1: 126 von 126 richtig (100 %), 8,4 Sekunden je Entscheidung, längste Entscheidung 14 Sekunden.
+- Art 2 läuft (39 von 66 Aufgaben, bisher 90 %), rund 24 Sekunden je Aufgabe.
+- Ein 31B-Modell braucht für beide Arten etwa eine Stunde.
