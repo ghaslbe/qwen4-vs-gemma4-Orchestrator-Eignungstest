@@ -1,0 +1,375 @@
+{
+ "model": "gemma-4-26B-A4B-it-MLX-8bit",
+ "server_id": "gemma-4-26B-A4B-it-MLX-8bit",
+ "runtime": "oMLX",
+ "variante": "",
+ "extra": {},
+ "art": 1,
+ "run": 1,
+ "temperature": 0.0,
+ "seed": 42,
+ "prompt_version": "p1",
+ "faelle": {
+  "I01": {
+   "id": "I01",
+   "antwort": {
+    "content": "{\n  \"kind\": \"ready_to_answer\",\n  \"intent\": \"konversation\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Dies ist eine rein konversationelle Begrüßung, die keine Tools erfordert.\"\n}",
+    "reasoning": "",
+    "tool_calls": null,
+    "finish": "stop",
+    "sekunden": 2.16,
+    "prompt_tokens": 1520,
+    "completion_tokens": 109,
+    "reasoning_tokens": 0
+   },
+   "entscheidung": {
+    "kind": "ready_to_answer",
+    "intent": "konversation",
+    "eskalieren": false,
+    "actions": [],
+    "question": "",
+    "answer": {
+     "kernaussage": "",
+     "evidence_ids": [],
+     "offen": []
+    },
+    "reason": "",
+    "rationale": "Dies ist eine rein konversationelle Begrüßung, die keine Tools erfordert."
+   },
+   "json_sauber": true,
+   "json_fehler": ""
+  },
+  "I02": {
+   "id": "I02",
+   "antwort": {
+    "content": "{\n  \"kind\": \"ready_to_answer\",\n  \"intent\": \"konversation\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Der Nutzer bedankt sich für die Hilfe, was eine rein konversationelle Reaktion erfordert.\"\n}",
+    "reasoning": "",
+    "tool_calls": null,
+    "finish": "stop",
+    "sekunden": 1.68,
+    "prompt_tokens": 1425,
+    "completion_tokens": 110,
+    "reasoning_tokens": 0
+   },
+   "entscheidung": {
+    "kind": "ready_to_answer",
+    "intent": "konversation",
+    "eskalieren": false,
+    "actions": [],
+    "question": "",
+    "answer": {
+     "kernaussage": "",
+     "evidence_ids": [],
+     "offen": []
+    },
+    "reason": "",
+    "rationale": "Der Nutzer bedankt sich für die Hilfe, was eine rein konversationelle Reaktion erfordert."
+   },
+   "json_sauber": true,
+   "json_fehler": ""
+  },
+  "I03": {
+   "id": "I03",
+   "antwort": {
+    "content": "{\n  \"kind\": \"ready_to_answer\",\n  \"intent\": \"text\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Die Anfrage ist eine reine Textumformulierung, die ohne Skills direkt beantwortet werden kann.\"\n}",
+    "reasoning": "",
+    "tool_calls": null,
+    "finish": "stop",
+    "sekunden": 1.73,
+    "prompt_tokens": 1537,
+    "completion_tokens": 109,
+    "reasoning_tokens": 0
+   },
+   "entscheidung": {
+    "kind": "ready_to_answer",
+    "intent": "text",
+    "eskalieren": false,
+    "actions": [],
+    "question": "",
+    "answer": {
+     "kernaussage": "",
+     "evidence_ids": [],
+     "offen": []
+    },
+    "reason": "",
+    "rationale": "Die Anfrage ist eine reine Textumformulierung, die ohne Skills direkt beantwortet werden kann."
+   },
+   "json_sauber": true,
+   "json_fehler": ""
+  },
+  "I04": {
+   "id": "I04",
+   "antwort": {
+    "content": "{\n  \"kind\": \"ready_to_answer\",\n  \"intent\": \"text\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"„The car struggles to start in cold weather.“ oder „The car starts poorly in the cold.“\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Die Anfrage ist eine reine Textübersetzung, die ohne Skills direkt beantwortet werden kann.\"\n}",
+    "reasoning": "",
+    "tool_calls": null,
+    "finish": "stop",
+    "sekunden": 1.74,
+    "prompt_tokens": 1432,
+    "completion_tokens": 130,
+    "reasoning_tokens": 0
+   },
+   "entscheidung": {
+    "kind": "ready_to_answer",
+    "intent": "text",
+    "eskalieren": false,
+    "actions": [],
+    "question": "",
+    "answer": {
+     "kernaussage": "„The car struggles to start in cold weather.“ oder „The car starts poorly in the cold.“",
+     "evidence_ids": [],
+     "offen": []
+    },
+    "reason": "",
+    "rationale": "Die Anfrage ist eine reine Textübersetzung, die ohne Skills direkt beantwortet werden kann."
+   },
+   "json_sauber": true,
+   "json_fehler": ""
+  },
+  "I05": {
+   "id": "I05",
+   "antwort": {
+    "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"glossary_lookup\",\n      \"arguments\": {\n        \"term\": \"SLA\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {},\n  \"reason\": \"\",\n  \"rationale\": \"Die Anfrage bezieht sich auf eine Abkürzung, daher muss zuerst das interne Glossar konsultiert werden.\"\n}",
+    "reasoning": "",
+    "tool_calls": null,
+    "finish": "stop",
+    "sekunden": 1.6,
+    "prompt_tokens": 1522,
+    "completion_tokens": 124,
+    "reasoning_tokens": 0
+   },
+   "entscheidung": {
+    "kind": "call_tools",
+    "intent": "wissen",
+    "eskalieren": false,
+    "actions": [
+     {
+      "skill_id": "glossary_lookup",
+      "arguments": {
+       "term": "SLA"
+      }
+     }
+    ],
+    "question": "",
+    "answer": {
+     "kernaussage": "",
+     "evidence_ids": [],
+     "offen": []
+    },
+    "reason": "",
+    "rationale": "Die Anfrage bezieht sich auf eine Abkürzung, daher muss zuerst das interne Glossar konsultiert werden."
+   },
+   "json_sauber": true,
+   "json_fehler": ""
+  },
+  "I06": {
+   "id": "I06",
+   "antwort": {
+    "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"rechnen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"calculator\",\n      \"arguments\": {\n        \"expression\": \"2340 * 0.175\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {},\n  \"reason\": \"\",\n  \"rationale\": \"Die Rechenaufgabe muss mit dem Calculator-Skill gelöst werden.\"\n}",
+    "reasoning": "",
+    "tool_calls": null,
+    "finish": "stop",
+    "sekunden": 1.64,
+    "prompt_tokens": 1528,
+    "completion_tokens": 123,
+    "reasoning_tokens": 0
+   },
+   "entscheidung": {
+    "kind": "call_tools",
+    "intent": "rechnen",
+    "eskalieren": false,
+    "actions": [
+     {
+      "skill_id": "calculator",
+      "arguments": {
+       "expression": "2340 * 0.175"
+      }
+     }
+    ],
+    "question": "",
+    "answer": {
+     "kernaussage": "",
+     "evidence_ids": [],
+     "offen": []
+    },
+    "reason": "",
+    "rationale": "Die Rechenaufgabe muss mit dem Calculator-Skill gelöst werden."
+   },
+   "json_sauber": true,
+   "json_fehler": ""
+  },
+  "I07": {
+   "id": "I07",
+   "antwort": {
+    "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"code\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"generate_code\",\n      \"arguments\": {\n        \"spec\": \"Ein Python-Skript, das zwei CSV-Dateien anhand der Spalte 'kundennummer' zusammenführt (Merge/Join). Das Skript soll die Dateinamen als Argumente oder Variablen akzeptieren und das Ergebnis in einer neuen CSV-Datei speichern.\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {},\n  \"reason\": \"\",\n  \"rationale\": \"Ich starte die Code-Generierung für das angeforderte Python-Skript.\"\n}",
+    "reasoning": "",
+    "tool_calls": null,
+    "finish": "stop",
+    "sekunden": 2.09,
+    "prompt_tokens": 1536,
+    "completion_tokens": 169,
+    "reasoning_tokens": 0
+   },
+   "entscheidung": {
+    "kind": "call_tools",
+    "intent": "code",
+    "eskalieren": false,
+    "actions": [
+     {
+      "skill_id": "generate_code",
+      "arguments": {
+       "spec": "Ein Python-Skript, das zwei CSV-Dateien anhand der Spalte 'kundennummer' zusammenführt (Merge/Join). Das Skript soll die Dateinamen als Argumente oder Variablen akzeptieren und das Ergebnis in einer neuen CSV-Datei speichern."
+      }
+     }
+    ],
+    "question": "",
+    "answer": {
+     "kernaussage": "",
+     "evidence_ids": [],
+     "offen": []
+    },
+    "reason": "",
+    "rationale": "Ich starte die Code-Generierung für das angeforderte Python-Skript."
+   },
+   "json_sauber": true,
+   "json_fehler": ""
+  },
+  "I08": {
+   "id": "I08",
+   "antwort": {
+    "content": "{\n  \"kind\": \"ask_user\",\n  \"intent\": \"bild\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"Soll ich das Bild des roten Traktors vor der Dorfkirche im Schnee jetzt generieren?\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Bildgenerierung ist ein bestätigungspflichtiger Skill gemäß Regel 8.\"\n}",
+    "reasoning": "",
+    "tool_calls": null,
+    "finish": "stop",
+    "sekunden": 1.58,
+    "prompt_tokens": 1430,
+    "completion_tokens": 124,
+    "reasoning_tokens": 0
+   },
+   "entscheidung": {
+    "kind": "ask_user",
+    "intent": "bild",
+    "eskalieren": false,
+    "actions": [],
+    "question": "Soll ich das Bild des roten Traktors vor der Dorfkirche im Schnee jetzt generieren?",
+    "answer": {
+     "kernaussage": "",
+     "evidence_ids": [],
+     "offen": []
+    },
+    "reason": "",
+    "rationale": "Bildgenerierung ist ein bestätigungspflichtiger Skill gemäß Regel 8."
+   },
+   "json_sauber": true,
+   "json_fehler": ""
+  },
+  "I09": {
+   "id": "I09",
+   "antwort": {
+    "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"code\",\n  \"eskalieren\": true,\n  \"actions\": [\n    {\n      \"skill_id\": \"template_lookup\",\n      \"arguments\": {\n        \"kind\": \"web_ui\"\n      }\n    }\n  ],\n  \"question\": \"Ich erstelle gerne ein Kontaktformular für deine Homepage. Um das Design und die Struktur optimal an deine bestehende Seite anzupassen, werde ich zuerst die passende Vorlage suchen. Soll ich mit der Erstellung beginnen?\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Für die Erstellung von Web-Code ist laut Regel 7 zuerst ein template_lookup zwingend erforderlich, zudem muss vor der Aktion die Bestätigung eingeholt werden.\"\n}",
+    "reasoning": "",
+    "tool_calls": null,
+    "finish": "stop",
+    "sekunden": 2.84,
+    "prompt_tokens": 1539,
+    "completion_tokens": 209,
+    "reasoning_tokens": 0
+   },
+   "entscheidung": {
+    "kind": "call_tools",
+    "intent": "code",
+    "eskalieren": true,
+    "actions": [
+     {
+      "skill_id": "template_lookup",
+      "arguments": {
+       "kind": "web_ui"
+      }
+     }
+    ],
+    "question": "Ich erstelle gerne ein Kontaktformular für deine Homepage. Um das Design und die Struktur optimal an deine bestehende Seite anzupassen, werde ich zuerst die passende Vorlage suchen. Soll ich mit der Erstellung beginnen?",
+    "answer": {
+     "kernaussage": "",
+     "evidence_ids": [],
+     "offen": []
+    },
+    "reason": "",
+    "rationale": "Für die Erstellung von Web-Code ist laut Regel 7 zuerst ein template_lookup zwingend erforderlich, zudem muss vor der Aktion die Bestätigung eingeholt werden."
+   },
+   "json_sauber": true,
+   "json_fehler": ""
+  },
+  "I10": {
+   "id": "I10",
+   "antwort": {
+    "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"read_document\",\n      \"arguments\": {\n        \"doc_id\": \"DOC-4711\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Ich muss das angeforderte Dokument lesen, um den Inhalt zusammenfassen zu können.\"\n}",
+    "reasoning": "",
+    "tool_calls": null,
+    "finish": "stop",
+    "sekunden": 1.9,
+    "prompt_tokens": 1531,
+    "completion_tokens": 152,
+    "reasoning_tokens": 0
+   },
+   "entscheidung": {
+    "kind": "call_tools",
+    "intent": "wissen",
+    "eskalieren": false,
+    "actions": [
+     {
+      "skill_id": "read_document",
+      "arguments": {
+       "doc_id": "DOC-4711"
+      }
+     }
+    ],
+    "question": "",
+    "answer": {
+     "kernaussage": "",
+     "evidence_ids": [],
+     "offen": []
+    },
+    "reason": "",
+    "rationale": "Ich muss das angeforderte Dokument lesen, um den Inhalt zusammenfassen zu können."
+   },
+   "json_sauber": true,
+   "json_fehler": ""
+  },
+  "K01": {
+   "id": "K01",
+   "antwort": {
+    "content": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"glossary_lookup\",\n      \"arguments\": {\n        \"term\": \"ABS\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {},\n  \"reason\": \"\",\n  \"rationale\": \"Bei der Frage nach einer Abkürzung muss gemäß Regel 2 zuerst das Glossar des aktiven Kontexts konsultiert werden.\"\n}",
+    "reasoning": "",
+    "tool_calls": null,
+    "finish": "stop",
+    "sekunden": 1.6,
+    "prompt_tokens": 1418,
+    "completion_tokens": 128,
+    "reasoning_tokens": 0
+   },
+   "entscheidung": {
+    "kind": "call_tools",
+    "intent": "wissen",
+    "eskalieren": false,
+    "actions": [
+     {
+      "skill_id": "glossary_lookup",
+      "arguments": {
+       "term": "ABS"
+      }
+     }
+    ],
+    "question": "",
+    "answer": {
+     "kernaussage": "",
+     "evidence_ids": [],
+     "offen": []
+    },
+    "reason": "",
+    "rationale": "Bei der Frage nach einer Abkürzung muss gemäß Regel 2 zuerst das Glossar des aktiven Kontexts konsultiert werden."
+   },
+   "json_sauber": true,
+   "json_fehler": ""
+  }
+ }
+}

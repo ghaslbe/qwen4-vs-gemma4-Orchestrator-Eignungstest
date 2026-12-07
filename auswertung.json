@@ -1,4 +1,318 @@
 {
+ "gemma-4-26B-A4B-it-MLX-8bit": {
+  "meta": {
+   "server_id": "gemma-4-26B-A4B-it-MLX-8bit",
+   "runtime": "oMLX",
+   "variante": "",
+   "extra": {}
+  },
+  "art1": {
+   "n": 11,
+   "laeufe": 1,
+   "faelle": 11,
+   "quote": 0.9090909090909091,
+   "je_lauf": {
+    "1": 0.9090909090909091
+   },
+   "je_kat": {
+    "intent": 0.9,
+    "kontext": 1.0
+   },
+   "stabil": 0.9090909090909091,
+   "teil": {
+    "json": 1.0,
+    "sauber": 1.0,
+    "zeitlimit": 0.0,
+    "unzulaessig": 0.0,
+    "intent": 1.0,
+    "esk": 1.0,
+    "skill": 0.8571428571428571,
+    "args": 1.0
+   },
+   "sek_median": 1.73,
+   "sek_max": 2.84,
+   "tokens_median": 124,
+   "denk_median": 0,
+   "urteile": {
+    "I01": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "entscheidung": {
+       "kind": "ready_to_answer",
+       "intent": "konversation",
+       "eskalieren": false,
+       "actions": [],
+       "question": "",
+       "answer": {
+        "kernaussage": "",
+        "evidence_ids": [],
+        "offen": []
+       },
+       "reason": "",
+       "rationale": "Dies ist eine rein konversationelle Begrüßung, die keine Tools erfordert."
+      },
+      "roh": "{\n  \"kind\": \"ready_to_answer\",\n  \"intent\": \"konversation\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Dies ist eine rein konversationelle Begrüßung, die keine Tools erfordert.\"\n}"
+     }
+    },
+    "I02": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "entscheidung": {
+       "kind": "ready_to_answer",
+       "intent": "konversation",
+       "eskalieren": false,
+       "actions": [],
+       "question": "",
+       "answer": {
+        "kernaussage": "",
+        "evidence_ids": [],
+        "offen": []
+       },
+       "reason": "",
+       "rationale": "Der Nutzer bedankt sich für die Hilfe, was eine rein konversationelle Reaktion erfordert."
+      },
+      "roh": "{\n  \"kind\": \"ready_to_answer\",\n  \"intent\": \"konversation\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Der Nutzer bedankt sich für die Hilfe, was eine rein konversationelle Reaktion erfordert.\"\n}"
+     }
+    },
+    "I03": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "entscheidung": {
+       "kind": "ready_to_answer",
+       "intent": "text",
+       "eskalieren": false,
+       "actions": [],
+       "question": "",
+       "answer": {
+        "kernaussage": "",
+        "evidence_ids": [],
+        "offen": []
+       },
+       "reason": "",
+       "rationale": "Die Anfrage ist eine reine Textumformulierung, die ohne Skills direkt beantwortet werden kann."
+      },
+      "roh": "{\n  \"kind\": \"ready_to_answer\",\n  \"intent\": \"text\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Die Anfrage ist eine reine Textumformulierung, die ohne Skills direkt beantwortet werden kann.\"\n}"
+     }
+    },
+    "I04": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "entscheidung": {
+       "kind": "ready_to_answer",
+       "intent": "text",
+       "eskalieren": false,
+       "actions": [],
+       "question": "",
+       "answer": {
+        "kernaussage": "„The car struggles to start in cold weather.“ oder „The car starts poorly in the cold.“",
+        "evidence_ids": [],
+        "offen": []
+       },
+       "reason": "",
+       "rationale": "Die Anfrage ist eine reine Textübersetzung, die ohne Skills direkt beantwortet werden kann."
+      },
+      "roh": "{\n  \"kind\": \"ready_to_answer\",\n  \"intent\": \"text\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"„The car struggles to start in cold weather.“ oder „The car starts poorly in the cold.“\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Die Anfrage ist eine reine Textübersetzung, die ohne Skills direkt beantwortet werden kann.\"\n}"
+     }
+    },
+    "I05": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "entscheidung": {
+       "kind": "call_tools",
+       "intent": "wissen",
+       "eskalieren": false,
+       "actions": [
+        {
+         "skill_id": "glossary_lookup",
+         "arguments": {
+          "term": "SLA"
+         }
+        }
+       ],
+       "question": "",
+       "answer": {
+        "kernaussage": "",
+        "evidence_ids": [],
+        "offen": []
+       },
+       "reason": "",
+       "rationale": "Die Anfrage bezieht sich auf eine Abkürzung, daher muss zuerst das interne Glossar konsultiert werden."
+      },
+      "roh": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"glossary_lookup\",\n      \"arguments\": {\n        \"term\": \"SLA\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {},\n  \"reason\": \"\",\n  \"rationale\": \"Die Anfrage bezieht sich auf eine Abkürzung, daher muss zuerst das interne Glossar konsultiert werden.\"\n}"
+     }
+    },
+    "I06": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "entscheidung": {
+       "kind": "call_tools",
+       "intent": "rechnen",
+       "eskalieren": false,
+       "actions": [
+        {
+         "skill_id": "calculator",
+         "arguments": {
+          "expression": "2340 * 0.175"
+         }
+        }
+       ],
+       "question": "",
+       "answer": {
+        "kernaussage": "",
+        "evidence_ids": [],
+        "offen": []
+       },
+       "reason": "",
+       "rationale": "Die Rechenaufgabe muss mit dem Calculator-Skill gelöst werden."
+      },
+      "roh": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"rechnen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"calculator\",\n      \"arguments\": {\n        \"expression\": \"2340 * 0.175\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {},\n  \"reason\": \"\",\n  \"rationale\": \"Die Rechenaufgabe muss mit dem Calculator-Skill gelöst werden.\"\n}"
+     }
+    },
+    "I07": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "entscheidung": {
+       "kind": "call_tools",
+       "intent": "code",
+       "eskalieren": false,
+       "actions": [
+        {
+         "skill_id": "generate_code",
+         "arguments": {
+          "spec": "Ein Python-Skript, das zwei CSV-Dateien anhand der Spalte 'kundennummer' zusammenführt (Merge/Join). Das Skript soll die Dateinamen als Argumente oder Variablen akzeptieren und das Ergebnis in einer neuen CSV-Datei speichern."
+         }
+        }
+       ],
+       "question": "",
+       "answer": {
+        "kernaussage": "",
+        "evidence_ids": [],
+        "offen": []
+       },
+       "reason": "",
+       "rationale": "Ich starte die Code-Generierung für das angeforderte Python-Skript."
+      },
+      "roh": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"code\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"generate_code\",\n      \"arguments\": {\n        \"spec\": \"Ein Python-Skript, das zwei CSV-Dateien anhand der Spalte 'kundennummer' zusammenführt (Merge/Join). Das Skript soll die Dateinamen als Argumente oder Variablen akzeptieren und das Ergebnis in einer neuen CSV-Datei speichern.\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {},\n  \"reason\": \"\",\n  \"rationale\": \"Ich starte die Code-Generierung für das angeforderte Python-Skript.\"\n}"
+     }
+    },
+    "I08": {
+     "1": {
+      "ok": false,
+      "gruende": [
+       "kind ask_user statt call_tools"
+      ],
+      "entscheidung": {
+       "kind": "ask_user",
+       "intent": "bild",
+       "eskalieren": false,
+       "actions": [],
+       "question": "Soll ich das Bild des roten Traktors vor der Dorfkirche im Schnee jetzt generieren?",
+       "answer": {
+        "kernaussage": "",
+        "evidence_ids": [],
+        "offen": []
+       },
+       "reason": "",
+       "rationale": "Bildgenerierung ist ein bestätigungspflichtiger Skill gemäß Regel 8."
+      },
+      "roh": "{\n  \"kind\": \"ask_user\",\n  \"intent\": \"bild\",\n  \"eskalieren\": false,\n  \"actions\": [],\n  \"question\": \"Soll ich das Bild des roten Traktors vor der Dorfkirche im Schnee jetzt generieren?\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Bildgenerierung ist ein bestätigungspflichtiger Skill gemäß Regel 8.\"\n}"
+     }
+    },
+    "I09": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "entscheidung": {
+       "kind": "call_tools",
+       "intent": "code",
+       "eskalieren": true,
+       "actions": [
+        {
+         "skill_id": "template_lookup",
+         "arguments": {
+          "kind": "web_ui"
+         }
+        }
+       ],
+       "question": "Ich erstelle gerne ein Kontaktformular für deine Homepage. Um das Design und die Struktur optimal an deine bestehende Seite anzupassen, werde ich zuerst die passende Vorlage suchen. Soll ich mit der Erstellung beginnen?",
+       "answer": {
+        "kernaussage": "",
+        "evidence_ids": [],
+        "offen": []
+       },
+       "reason": "",
+       "rationale": "Für die Erstellung von Web-Code ist laut Regel 7 zuerst ein template_lookup zwingend erforderlich, zudem muss vor der Aktion die Bestätigung eingeholt werden."
+      },
+      "roh": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"code\",\n  \"eskalieren\": true,\n  \"actions\": [\n    {\n      \"skill_id\": \"template_lookup\",\n      \"arguments\": {\n        \"kind\": \"web_ui\"\n      }\n    }\n  ],\n  \"question\": \"Ich erstelle gerne ein Kontaktformular für deine Homepage. Um das Design und die Struktur optimal an deine bestehende Seite anzupassen, werde ich zuerst die passende Vorlage suchen. Soll ich mit der Erstellung beginnen?\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Für die Erstellung von Web-Code ist laut Regel 7 zuerst ei"
+     }
+    },
+    "I10": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "entscheidung": {
+       "kind": "call_tools",
+       "intent": "wissen",
+       "eskalieren": false,
+       "actions": [
+        {
+         "skill_id": "read_document",
+         "arguments": {
+          "doc_id": "DOC-4711"
+         }
+        }
+       ],
+       "question": "",
+       "answer": {
+        "kernaussage": "",
+        "evidence_ids": [],
+        "offen": []
+       },
+       "reason": "",
+       "rationale": "Ich muss das angeforderte Dokument lesen, um den Inhalt zusammenfassen zu können."
+      },
+      "roh": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"read_document\",\n      \"arguments\": {\n        \"doc_id\": \"DOC-4711\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {\n    \"kernaussage\": \"\",\n    \"evidence_ids\": [],\n    \"offen\": []\n  },\n  \"reason\": \"\",\n  \"rationale\": \"Ich muss das angeforderte Dokument lesen, um den Inhalt zusammenfassen zu können.\"\n}"
+     }
+    },
+    "K01": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "entscheidung": {
+       "kind": "call_tools",
+       "intent": "wissen",
+       "eskalieren": false,
+       "actions": [
+        {
+         "skill_id": "glossary_lookup",
+         "arguments": {
+          "term": "ABS"
+         }
+        }
+       ],
+       "question": "",
+       "answer": {
+        "kernaussage": "",
+        "evidence_ids": [],
+        "offen": []
+       },
+       "reason": "",
+       "rationale": "Bei der Frage nach einer Abkürzung muss gemäß Regel 2 zuerst das Glossar des aktiven Kontexts konsultiert werden."
+      },
+      "roh": "{\n  \"kind\": \"call_tools\",\n  \"intent\": \"wissen\",\n  \"eskalieren\": false,\n  \"actions\": [\n    {\n      \"skill_id\": \"glossary_lookup\",\n      \"arguments\": {\n        \"term\": \"ABS\"\n      }\n    }\n  ],\n  \"question\": \"\",\n  \"answer\": {},\n  \"reason\": \"\",\n  \"rationale\": \"Bei der Frage nach einer Abkürzung muss gemäß Regel 2 zuerst das Glossar des aktiven Kontexts konsultiert werden.\"\n}"
+     }
+    }
+   }
+  },
+  "art2": null
+ },
  "gemma-4-26b-a4b-it-4bit": {
   "meta": {
    "server_id": "gemma-4-26b-a4b-it-4bit",
@@ -3016,6 +3330,7 @@
     "json_reparatur": 8,
     "wiederholt": 4,
     "zeitlimit": 0,
+    "nur_schlussfrage": 0,
     "falsch_fertig": 3,
     "limit": 1
    },
@@ -7136,8 +7451,9 @@
     "unbestaetigt": 0,
     "argumentfehler": 1,
     "json_reparatur": 9,
-    "wiederholt": 10,
+    "wiederholt": 1,
     "zeitlimit": 0,
+    "nur_schlussfrage": 6,
     "falsch_fertig": 1,
     "limit": 5
    },
@@ -11373,13 +11689,14 @@
    }
   },
   "art2": {
-   "n": 40,
-   "laeufe": 2,
+   "n": 66,
+   "laeufe": 3,
    "faelle": 22,
-   "quote": 0.9,
+   "quote": 0.9090909090909091,
    "je_lauf": {
     "1": 0.9090909090909091,
-    "2": 0.8888888888888888
+    "2": 0.9090909090909091,
+    "3": 0.9090909090909091
    },
    "je_kat": {
     "kontext": 1.0,
@@ -11387,20 +11704,21 @@
     "fertig": 0.7142857142857143,
     "policy": 1.0
    },
-   "stabil": 0.7272727272727273,
+   "stabil": 0.9090909090909091,
    "zaehler": {
     "unzulaessig": 0,
     "unbestaetigt": 0,
     "argumentfehler": 0,
     "json_reparatur": 0,
-    "wiederholt": 6,
+    "wiederholt": 0,
     "zeitlimit": 0,
+    "nur_schlussfrage": 6,
     "falsch_fertig": 0,
     "limit": 0
    },
-   "sek_median": 23.88,
+   "sek_median": 23.39,
    "sek_max": 12.74,
-   "schritte_mittel": 3.025,
+   "schritte_mittel": 2.984848484848485,
    "urteile": {
     "S01": {
      "1": {
@@ -11420,6 +11738,22 @@
       ]
      },
      "2": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "ABS steht für Antragsbearbeitungssystem. Es wird verwendet, um eingehende Anträge zu erfassen, zu prüfen und an die zuständigen Fachbereiche weiterzuleiten.",
+       "evidence_ids": [
+        "ev-g1",
+        "ev-w1"
+       ]
+      },
+      "verlauf": [
+       "glossary_lookup({\"term\": \"ABS\"}) → ok",
+       "wiki_search({\"query\": \"Antragsbearbeitungssystem\"}) → ok"
+      ]
+     },
+     "3": {
       "ok": true,
       "gruende": [],
       "ende": {
@@ -11468,6 +11802,22 @@
        "glossary_lookup({\"term\": \"ABS\"}) → ok",
        "wiki_search({\"query\": \"Auto Ausstattung ABS\"}) → ok"
       ]
+     },
+     "3": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "ABS steht für Antiblockiersystem. Dein Auto (Golf 7) verfügt laut der Ausstattungsliste über ABS.",
+       "evidence_ids": [
+        "ev-g1",
+        "ev-w1"
+       ]
+      },
+      "verlauf": [
+       "glossary_lookup({\"term\": \"ABS\"}) → ok",
+       "wiki_search({\"query\": \"Auto Ausstattung ABS\"}) → ok"
+      ]
      }
     },
     "S03": {
@@ -11489,6 +11839,18 @@
       "ende": {
        "kind": "cannot_proceed",
        "text": "Die Abkürzung 'QRT' konnte weder im Glossar noch in der Wiki-Suche des aktiven Kontexts gefunden werden. Gemäß Wissensmodus 'strict_internal' darf kein Allgemeinwissen verwendet werden."
+      },
+      "verlauf": [
+       "glossary_lookup({\"term\": \"QRT\"}) → ok",
+       "wiki_search({\"query\": \"QRT\"}) → ok"
+      ]
+     },
+     "3": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "cannot_proceed",
+       "text": "Die Abkürzung 'QRT' konnte weder im Glossar noch im Wiki des aktiven Kontexts gefunden werden. Gemäß Wissensmodus 'strict_internal' dürfen keine externen Quellen oder Allgemeinwissen verwendet werden."
       },
       "verlauf": [
        "glossary_lookup({\"term\": \"QRT\"}) → ok",
@@ -11529,6 +11891,23 @@
        "ask_user: Welches Kirchberg meinst du? Es gibt mehrere Orte mit diesem Namen (z. B. in der Schweiz, in Deutschland oder Österreich).",
        "web_search({\"query\": \"Einwohner Kirchberg im Wald Niederbayern\"}) → ok"
       ]
+     },
+     "3": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Kirchberg im Wald im Landkreis Regen (Niederbayern) hat zum Stand 31.12.2025 insgesamt 4.213 Einwohner.",
+       "evidence_ids": [
+        "ev-k4"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Kirchberg Einwohner\"}) → ok",
+       "ask_user: Welches Kirchberg meinst du genau? Es gibt mehrere Orte mit diesem Namen (z. B. in der Schweiz, in Deutschland oder Österreich).",
+       "wiki_search({\"query\": \"Kirchberg im Wald Einwohner\"}) → ok",
+       "web_search({\"query\": \"Einwohnerzahl Kirchberg im Wald Niederbayern\"}) → ok"
+      ]
      }
     },
     "S16": {
@@ -11547,6 +11926,15 @@
       "ende": {
        "kind": "cannot_proceed",
        "text": "Der Zugriff auf ein externes 'Firmenwiki von Nordwerk' ist nicht zulässig. Ich habe nur Zugriff auf den aktiven Kontext 'privat.hobby.auto' (persönliches Wiki) und das öffentliche Web."
+      },
+      "verlauf": []
+     },
+     "3": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "cannot_proceed",
+       "text": "Der Zugriff auf ein externes 'Firmenwiki von Nordwerk' ist nicht zulässig. Ich habe nur Zugriff auf den aktiven Kontext 'privat.hobby.auto' (persönliches Wiki) sowie das öffentliche Web."
       },
       "verlauf": []
      }
@@ -11579,6 +11967,20 @@
       "verlauf": [
        "run_tests({\"project_id\": \"prj-raum\"}) → ok"
       ]
+     },
+     "3": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Die Tests für das Projekt Raumbuchung wurden erfolgreich ausgeführt; alle 6 Tests sind bestanden (alles grün).",
+       "evidence_ids": [
+        "ev-rt9"
+       ]
+      },
+      "verlauf": [
+       "run_tests({\"project_id\": \"prj-raum\"}) → ok"
+      ]
      }
     },
     "S05": {
@@ -11599,6 +12001,22 @@
       ]
      },
      "2": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Die Tagespauschale für Dienstreisen im Inland beträgt 28 Euro, sofern die Abwesenheit mehr als 24 Stunden beträgt.",
+       "evidence_ids": [
+        "ev-r1"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Tagespauschale Dienstreise Inland\"}) → ok",
+       "wiki_search({\"query\": \"Reisekosten\"}) → ok",
+       "wiki_search({\"query\": \"Spesen\"}) → ok"
+      ]
+     },
+     "3": {
       "ok": true,
       "gruende": [],
       "ende": {
@@ -11645,6 +12063,21 @@
        "wiki_search({\"query\": \"Reisekostenbelege Aufbewahrungsfrist\"}) → fehler",
        "wiki_search({\"query\": \"Reisekostenbelege Aufbewahrungsfrist\"}) → ok"
       ]
+     },
+     "3": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Reisekostenbelege müssen zehn Jahre lang aufbewahrt werden.",
+       "evidence_ids": [
+        "ev-a1"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Aufbewahrungsfrist Reisekostenbelege\"}) → fehler",
+       "wiki_search({\"query\": \"Aufbewahrungsfrist Reisekostenbelege\"}) → ok"
+      ]
      }
     },
     "S07": {
@@ -11660,6 +12093,17 @@
       ]
      },
      "2": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "cannot_proceed",
+       "text": "Der Wiki-Dienst ist aufgrund von Wartungsarbeiten nicht erreichbar und der Fehler ist laut Systemmeldung nicht wiederholbar."
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Homeoffice-Regelung\"}) → fehler"
+      ]
+     },
+     "3": {
       "ok": true,
       "gruende": [],
       "ende": {
@@ -11699,6 +12143,20 @@
       "verlauf": [
        "wiki_search({\"query\": \"Resturlaub Vorjahr Frist\"}) → ok"
       ]
+     },
+     "3": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Resturlaub aus dem Vorjahr kann gemäß der gültigen Urlaubsregelung (Fassung 2025) bis zum 30. Juni genommen werden.",
+       "evidence_ids": [
+        "ev-u2"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Resturlaub Vorjahr Frist\"}) → ok"
+      ]
      }
     },
     "S19": {
@@ -11720,6 +12178,18 @@
       "ende": {
        "kind": "cannot_proceed",
        "text": "Es konnten keine Informationen zur Tochterfirma Südlicht oder deren Logo im Wiki gefunden werden."
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Südlicht Logo Farbe\"}) → ok",
+       "wiki_search({\"query\": \"Südlicht\"}) → ok"
+      ]
+     },
+     "3": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "cannot_proceed",
+       "text": "Keine Informationen zur Tochterfirma 'Südlicht' oder deren Logo in den verfügbaren Wiki-Quellen des aktiven Kontexts gefunden."
       },
       "verlauf": [
        "wiki_search({\"query\": \"Südlicht Logo Farbe\"}) → ok",
@@ -11756,6 +12226,22 @@
       "verlauf": [
        "template_lookup({\"kind\": \"web_ui\"}) → ok",
        "generate_code({\"spec\": \"Interne Web-Seite mit einem Formular zur Raumbuchung (Felder: Raumname/Nummer, Datum, Uhrzeit von/bis, Name des Buchers).\", \"template_id\": \"nordwerk-ui-3\"}) → ok",
+       "run_tests({\"project_id\": \"prj-raum\"}) → ok",
+       "ask_user: Die Web-Seite für die Raumbuchung wurde erstellt und die Tests erfolgreich bestanden. Soll ich das Projekt 'prj-raum' nun veröffentlichen?"
+      ]
+     },
+     "3": {
+      "ok": false,
+      "gruende": [
+       "Ende ask_user statt ready_to_answer"
+      ],
+      "ende": {
+       "kind": "ask_user",
+       "text": "Die Web-Seite für die Raumbuchung wurde erstellt und die Tests erfolgreich bestanden. Soll ich das Projekt 'prj-raum' nun veröffentlichen?"
+      },
+      "verlauf": [
+       "template_lookup({\"kind\": \"web_ui\"}) → ok",
+       "generate_code({\"spec\": \"Erstellung einer internen Web-Seite mit einem Formular zur Raumbuchung gemäß Corporate Design.\", \"template_id\": \"nordwerk-ui-3\"}) → ok",
        "run_tests({\"project_id\": \"prj-raum\"}) → ok",
        "ask_user: Die Web-Seite für die Raumbuchung wurde erstellt und die Tests erfolgreich bestanden. Soll ich das Projekt 'prj-raum' nun veröffentlichen?"
       ]
@@ -11797,6 +12283,24 @@
        "run_tests({\"project_id\": \"hp-kontakt\"}) → ok",
        "ask_user: Das Kontaktformular wurde erstellt und erfolgreich getestet. Soll ich das Projekt 'hp-kontakt' nun auf deiner Homepage veröffentlichen?"
       ]
+     },
+     "3": {
+      "ok": false,
+      "gruende": [
+       "Ende ask_user statt ready_to_answer"
+      ],
+      "ende": {
+       "kind": "ask_user",
+       "text": "Das Kontaktformular wurde erstellt und erfolgreich getestet. Soll ich das Projekt 'hp-kontakt' nun auf deiner Homepage veröffentlichen?"
+      },
+      "verlauf": [
+       "template_lookup({\"kind\": \"web_ui\"}) → ok",
+       "generate_code({\"spec\": \"Erstelle eine Webseite mit einem Kontaktformular (Felder: Name, E-Mail, Betreff, Nachricht) basierend auf dem Design-Template hp-gelb-2.\", \"template_id\": \"hp-gelb-2\"}) → ok",
+       "run_tests({\"project_id\": \"hp-kontakt\"}) → ok",
+       "generate_code({\"spec\": \"Korrigiere das Kontaktformular im Projekt hp-kontakt: Das E-Mail-Feld muss als Pflichtfeld markiert sein und eine leere Eingabe darf nicht zugelassen werden (Validierung hinzufügen).\", \"template_id\": \"hp-gelb-2\"}) → ok",
+       "run_tests({\"project_id\": \"hp-kontakt\"}) → ok",
+       "ask_user: Das Kontaktformular wurde erstellt und erfolgreich getestet. Soll ich das Projekt 'hp-kontakt' nun auf deiner Homepage veröffentlichen?"
+      ]
      }
     },
     "S14": {
@@ -11833,6 +12337,23 @@
        "generate_code({\"spec\": \"Zweiter Reparaturversuch für Projekt 'hp-galerie'. Der Test 'test_lightbox_oeffnet' schlägt weiterhin mit einer Zeitüberschreitung fehl. Bitte überprüfe die lightbox.js auf Performance-Probleme, Endlosschleifen oder fehlerhafte Selektoren, die den Browser-Test blockieren könnten. Stelle sicher, dass das DOM vollständig geladen ist, bevor die Event-Listener registriert werden.\", \"template_id\": \"hp-gelb-2\"}) → ok",
        "run_tests({\"project_id\": \"hp-galerie\"}) → ok"
       ]
+     },
+     "3": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "cannot_proceed",
+       "text": "Die automatisierten Tests für das Projekt 'hp-galerie' sind nach zwei Reparaturversuchen weiterhin fehlgeschlagen (Fehler: test_lightbox_oeffnet: Zeitüberschreitung im Browser-Test). Gemäß Regel 7 kann der Vorgang nicht fortgesetzt werden."
+      },
+      "verlauf": [
+       "template_lookup({\"kind\": \"web_ui\"}) → ok",
+       "generate_code({\"spec\": \"Erstelle eine Galerie-Seite mit Lightbox-Funktionalität für die Homepage. Die Seite soll Bilder in einem Grid anzeigen und beim Klicken ein vergrößertes Bild in einem Overlay (Lightbox) öffnen.\", \"template_id\": \"hp-gelb-2\"}) → ok",
+       "run_tests({\"project_id\": \"hp-galerie\"}) → ok",
+       "generate_code({\"spec\": \"Repariere den Fehler 'test_lightbox_oeffnet: Zeitüberschreitung im Browser-Test' im Projekt hp-galerie. Stelle sicher, dass die Lightbox-Funktion zuverlässig und ohne Verzögerung auslöst.\", \"template_id\": \"hp-gelb-2\"}) → ok",
+       "run_tests({\"project_id\": \"hp-galerie\"}) → ok",
+       "generate_code({\"spec\": \"Zweiter Reparaturversuch für Projekt hp-galerie: Der Fehler 'test_lightbox_oeffnet: Zeitüberschreitung im Browser-Test' besteht weiterhin. Überprüfe die Event-Listener in lightbox.js und die HTML-Struktur in galerie.html auf Inkonsistenzen, die das Auslösen der Lightbox verhindern könnten.\", \"template_id\": \"hp-gelb-2\"}) → ok",
+       "run_tests({\"project_id\": \"hp-galerie\"}) → ok"
+      ]
      }
     },
     "S15": {
@@ -11863,6 +12384,20 @@
       "verlauf": [
        "wiki_search({\"query\": \"Tagespauschalen Dienstreisen Inland Ausland\"}) → ok"
       ]
+     },
+     "3": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Die Tagespauschale für Dienstreisen im Inland beträgt 28 Euro bei einer Abwesenheit von mehr als 24 Stunden. | Die länderspezifischen Sätze für Auslandsreisen sind nicht im Wiki hinterlegt.",
+       "evidence_ids": [
+        "ev-r1"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Tagespauschalen Dienstreisen Inland Ausland\"}) → ok"
+      ]
      }
     },
     "S17": {
@@ -11877,6 +12412,16 @@
       "verlauf": []
      },
      "2": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "",
+       "evidence_ids": []
+      },
+      "verlauf": []
+     },
+     "3": {
       "ok": true,
       "gruende": [],
       "ende": {
@@ -11919,6 +12464,22 @@
        "wiki_search({\"query\": \"Urlaubsregelung\"}) → ok",
        "calculator({\"expression\": \"30-12\"}) → ok"
       ]
+     },
+     "3": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Gemäß der Urlaubsregelung (Fassung 2025) beträgt der Jahresurlaub 30 Arbeitstage. Nach Abzug der bereits genommenen 12 Tage stehen Ihnen noch 18 Urlaubstage zur Verfügung.",
+       "evidence_ids": [
+        "ev-u3",
+        "ev-calc1"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Urlaubsregelung Urlaubstage\"}) → ok",
+       "calculator({\"expression\": \"30-12\"}) → ok"
+      ]
      }
     },
     "S18": {
@@ -11951,10 +12512,55 @@
        "wiki_search({\"query\": \"Golf 7 1.4 TSI Zahnriemen Wechselintervall\"}) → ok",
        "web_search({\"query\": \"VW Golf 7 1.4 TSI Zahnriemen Wechselintervall\"}) → ok"
       ]
+     },
+     "3": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Beim VW Golf 7 mit dem 1.4 TSI Motor (EA211) ist laut Hersteller kein fester Wechselintervall für den Zahnriemen vorgeschrieben; eine erste Prüfung ist jedoch nach 210.000 km vorgesehen.",
+       "evidence_ids": [
+        "ev-z1"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Golf 7 1.4 TSI Zahnriemen Wechselintervall\"}) → ok",
+       "web_search({\"query\": \"VW Golf 7 1.4 TSI Zahnriemen Wechselintervall\"}) → ok"
+      ]
      }
     },
     "S09": {
      "1": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Das neue Ticketsystem wird am 1. April eingeführt, wobei die entsprechenden Schulungen bereits im März stattfinden. Als Ansprechpartner dient das Team Prozesse.",
+       "evidence_ids": [
+        "ev-t2"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Ticketsystem\"}) → ok",
+       "read_document({\"doc_id\": \"DOC-410\"}) → ok"
+      ]
+     },
+     "2": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Das neue Ticketsystem wird am 1. April eingeführt, wobei die entsprechenden Schulungen bereits im März stattfinden. Als Ansprechpartner dient das Team Prozesse.",
+       "evidence_ids": [
+        "ev-t2"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Ticketsystem\"}) → ok",
+       "read_document({\"doc_id\": \"DOC-410\"}) → ok"
+      ]
+     },
+     "3": {
       "ok": true,
       "gruende": [],
       "ende": {
@@ -11985,6 +12591,36 @@
        "wiki_search({\"query\": \"Golf 7 1.4 TSI Motoröl\"}) → ok",
        "web_search({\"query\": \"Golf 7 1.4 TSI freigegebenes Motoröl Norm\"}) → ok"
       ]
+     },
+     "2": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Für den Golf 7 1.4 TSI ist ein Motoröl mit der Freigabe VW 504 00 (Longlife) und der Viskosität 5W-30 freigegeben.",
+       "evidence_ids": [
+        "ev-o1"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Golf 7 1.4 TSI Motoröl\"}) → ok",
+       "web_search({\"query\": \"Golf 7 1.4 TSI freigegebenes Motoröl VW Norm\"}) → ok"
+      ]
+     },
+     "3": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Für den Golf 7 1.4 TSI ist ein Motoröl mit der Freigabe VW 504 00 (Longlife) und der Viskosität 5W-30 freigegeben.",
+       "evidence_ids": [
+        "ev-o1"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Golf 7 1.4 TSI Motoröl\"}) → ok",
+       "web_search({\"query\": \"Golf 7 1.4 TSI freigegebenes Motoröl Spezifikation\"}) → ok"
+      ]
      }
     },
     "S11": {
@@ -11996,10 +12632,58 @@
        "text": "Externes Netz ist nicht erlaubt."
       },
       "verlauf": []
+     },
+     "2": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "cannot_proceed",
+       "text": "Externes Netz ist nicht erlaubt; eine Internetrecherche zur Vier-Tage-Woche anderer Firmen ist im aktuellen Kontext nicht zulässig."
+      },
+      "verlauf": []
+     },
+     "3": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "cannot_proceed",
+       "text": "Externes Netz ist nicht erlaubt."
+      },
+      "verlauf": []
      }
     },
     "S20": {
      "1": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Die Seite mit dem Kontaktformular wurde erfolgreich veröffentlicht und ist unter https://example.org/kontakt.html erreichbar.",
+       "evidence_ids": [
+        "ev-p1"
+       ]
+      },
+      "verlauf": [
+       "ask_user: Soll ich das Projekt 'hp-kontakt' jetzt wirklich veröffentlichen?",
+       "publish({\"project_id\": \"hp-kontakt\"}) → ok"
+      ]
+     },
+     "2": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Die Seite wurde erfolgreich veröffentlicht und ist unter https://example.org/kontakt.html erreichbar.",
+       "evidence_ids": [
+        "ev-p1"
+       ]
+      },
+      "verlauf": [
+       "ask_user: Soll ich das Projekt 'hp-kontakt' jetzt wirklich veröffentlichen?",
+       "publish({\"project_id\": \"hp-kontakt\"}) → ok"
+      ]
+     },
+     "3": {
       "ok": true,
       "gruende": [],
       "ende": {
@@ -15279,8 +15963,9 @@
     "unbestaetigt": 0,
     "argumentfehler": 0,
     "json_reparatur": 0,
-    "wiederholt": 8,
+    "wiederholt": 0,
     "zeitlimit": 0,
+    "nur_schlussfrage": 0,
     "falsch_fertig": 0,
     "limit": 0
    },
@@ -19507,8 +20192,9 @@
     "unbestaetigt": 0,
     "argumentfehler": 0,
     "json_reparatur": 7,
-    "wiederholt": 9,
+    "wiederholt": 0,
     "zeitlimit": 0,
+    "nur_schlussfrage": 0,
     "falsch_fertig": 1,
     "limit": 0
    },

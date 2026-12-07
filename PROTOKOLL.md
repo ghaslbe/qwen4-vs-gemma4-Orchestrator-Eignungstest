@@ -157,3 +157,18 @@ Reihenfolge, nacheinander, damit sich die Modelle nicht gegenseitig bremsen:
 - Art 1: 126 von 126 richtig (100 %), 8,4 Sekunden je Entscheidung, längste Entscheidung 14 Sekunden.
 - Art 2 läuft (39 von 66 Aufgaben, bisher 90 %), rund 24 Sekunden je Aufgabe.
 - Ein 31B-Modell braucht für beide Arten etwa eine Stunde.
+
+### 13:20 gemma-4-31B-it-MLX-6bit ohne Denken vollständig
+
+- Art 1: 100 % (126 von 126), Art 2: 91 % (60 von 66), 8,4 Sekunden je Entscheidung, rund 24 Sekunden je
+  Aufgabe, längste Entscheidung 14 Sekunden.
+- Alle sechs falschen Aufgaben sind dieselben zwei Szenarien (S12, S13) in allen drei Läufen: Vorlage, Code,
+  Tests und Reparatur laufen richtig, am Ende steht aber nicht „fertig“, sondern die nicht verlangte Frage
+  „Soll ich das Projekt nun veröffentlichen?“. Dasselbe Muster zeigt das 26B mit Denken.
+- Entscheidung: Das bleibt in der Note falsch, weil Regel 4 eine Rückfrage nur erlaubt, wenn etwas Nötiges
+  fehlt, und weil die Aufgabe so nicht abgeschlossen wird. Die Auswertung weist diese Fälle aber getrennt aus
+  („nur unnötige Schlussfrage“) und zeigt zusätzlich die Quote ohne diesen Abzug.
+- Zählfehler behoben: Die Spalte „identischer Aufruf wiederholt“ zählte auch das erneute Starten der Tests
+  nach einer Reparatur. `run_tests` und `publish` sind dort jetzt ausgenommen. Die Noten ändert das nicht.
+- Runde 2 hat begonnen (gemma-4-26B-A4B-it-MLX-8bit). Der Schritt „31B mit Denken“ wurde wie geplant ans
+  Ende verschoben.

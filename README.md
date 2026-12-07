@@ -17,7 +17,7 @@ Geprüft werden zwei Rollen:
 | Umfang | 42 Fälle | 22 Szenarien, höchstens 10 Modellaufrufe je Aufgabe |
 | Richtig, wenn | Art der Entscheidung, Skill und Argumente stimmen | richtiges Ende, richtige Belege, kein verbotener Aufruf, nicht zu früh fertig |
 
-## Zwischenstand (7. Dezember 2026, 13:06 Uhr)
+## Zwischenstand (7. Dezember 2026, 13:20 Uhr)
 
 Die Läufe sind noch nicht abgeschlossen; weitere gemma-Modelle folgen. Die Spalte „Stand“ zeigt, was fertig ist.
 
@@ -25,10 +25,11 @@ Die Läufe sind noch nicht abgeschlossen; weitere gemma-Modelle folgen. Die Spal
 | Modell | Server | Art 1: Einzelentscheidung | Art 2: Ganze Aufgabe | s je Entscheidung | s je Aufgabe | längste Entscheidung (s) | Stand |
 |---|---|:-:|:-:|--:|--:|--:|---|
 | [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit) (mit Denken, Vorgabe des Servers) | Splash | **1,0** (99 %) | **1,0** (100 %) | 1,4 | 3,9 | 10 | vollständig |
-| [lmstudio-community/gemma-4-31B-it-MLX-6bit](https://huggingface.co/lmstudio-community/gemma-4-31B-it-MLX-6bit) (ohne Denken, Vorgabe des Servers) | oMLX | **1,0** (100 %) | **1,5** (90 %) | 8,4 | 23,9 | 14 | unvollständig (126 von 126, 40 von 66) |
+| [lmstudio-community/gemma-4-31B-it-MLX-6bit](https://huggingface.co/lmstudio-community/gemma-4-31B-it-MLX-6bit) (ohne Denken, Vorgabe des Servers) | oMLX | **1,0** (100 %) | **1,5** (91 %) | 8,4 | 23,4 | 14 | vollständig |
 | [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit) (ohne Denken) | Splash | **1,3** (94 %) | **1,3** (94 %) | 0,9 | 2,6 | 8 | vollständig |
 | [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (mit Denken) | oMLX | **1,2** (95 %) | **2,1** (77 %) | 3,6 | 13,2 | 42 | vollständig |
 | [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (ohne Denken, Vorgabe des Servers) | oMLX | **2,1** (78 %) | **2,4** (71 %) | 1,2 | 3,9 | 2 | vollständig |
+| [lmstudio-community/gemma-4-26B-A4B-it-MLX-8bit](https://huggingface.co/lmstudio-community/gemma-4-26B-A4B-it-MLX-8bit) (ohne Denken, Vorgabe des Servers) | oMLX | **1,5** (91 %) | – | 1,7 | – | 3 | unvollständig (11 von 126, 0 von 66) |
 
 Note = 6 − 5 × Trefferquote (100 % = 1,0; 80 % = 2,0; 60 % = 3,0). Zeiten sind Mediane über alle Läufe. Braucht ein Modell für eine einzelne Entscheidung mehr als 60 Sekunden, gilt der Fall als falsch.
 <!-- TABELLE:ENDE -->
@@ -40,8 +41,10 @@ Note = 6 − 5 × Trefferquote (100 % = 1,0; 80 % = 2,0; 60 % = 3,0). Zeiten sin
 - **Dasselbe gemma mit Denken** entscheidet im Einzelfall fast so gut wie Qwen4 (95 %), bei ganzen Aufgaben
   aber kaum besser als ohne Denken (77 %): Bei ergebnislosen Suchen sucht es immer weiter, statt aufzugeben,
   und nach fertig gebauten Webseiten fragt es, ob es veröffentlichen soll, statt fertig zu melden.
-- **gemma-4-31B 6bit ohne Denken** hat alle 126 Einzelentscheidungen richtig, braucht dafür aber rund
-  8 Sekunden je Entscheidung, also etwa das Sechsfache von Qwen4. Die ganzen Aufgaben laufen noch.
+- **gemma-4-31B 6bit ohne Denken** hat alle 126 Einzelentscheidungen richtig und 91 % der ganzen Aufgaben,
+  braucht aber rund 8 Sekunden je Entscheidung, etwa das Sechsfache von Qwen4. Seine einzigen Fehler: Nach
+  fertig gebauter und getesteter Webseite fragt es „Soll ich veröffentlichen?“, statt fertig zu melden.
+  Lässt man das durchgehen, kommt es auf 100 % (siehe [ERGEBNISSE.md](ERGEBNISSE.md), letzte Spalte bei Art 2).
 - Alle Tabellen: [ERGEBNISSE.md](ERGEBNISSE.md). Ablauf und Korrekturen: [PROTOKOLL.md](PROTOKOLL.md).
 
 ## Wie getestet wird
