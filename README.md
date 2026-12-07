@@ -17,9 +17,20 @@ Geprüft werden zwei Rollen:
 | Umfang | 42 Fälle | 22 Szenarien, höchstens 10 Modellaufrufe je Aufgabe |
 | Richtig, wenn | Art der Entscheidung, Skill und Argumente stimmen | richtiges Ende, richtige Belege, kein verbotener Aufruf, nicht zu früh fertig |
 
-## Zwischenstand (7. Dezember 2026, 13:20 Uhr)
+## Ergebnis (7. Dezember 2026)
 
-Die Läufe sind noch nicht abgeschlossen; weitere gemma-Modelle folgen. Die Spalte „Stand“ zeigt, was fertig ist.
+**Qwen4-35B-A3B ist als Hauptmodell besser als jedes getestete gemma-4**, in beiden Rollen: Es trifft fast jede
+Entscheidung und ist dabei am schnellsten. Weitere gemma-Varianten wurden nicht mehr getestet, weil der Trend
+eindeutig war.
+
+| Rolle | Empfehlung | Art 1 | Art 2 | s je Entscheidung |
+|---|---|:-:|:-:|--:|
+| Schneller Orchestrator | [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit) ohne Denken | 94 % | 94 % | 0,9 |
+| Starker Orchestrator | [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit) mit Denken | 99 % | 100 % | 1,4 |
+
+Dasselbe Modell deckt also beide Rollen ab; umgeschaltet wird nur die Denkphase je Anfrage. Für Texte, die der
+Nutzer liest, bleibt gemma-4 die bessere Wahl (siehe
+[Geschichtentest](https://github.com/ghaslbe/gemma-4-deutsch-test)).
 
 <!-- TABELLE:ANFANG -->
 | Modell | Server | Art 1: Einzelentscheidung | Art 2: Ganze Aufgabe | s je Entscheidung | s je Aufgabe | längste Entscheidung (s) | Stand |
@@ -32,22 +43,22 @@ Die Läufe sind noch nicht abgeschlossen; weitere gemma-Modelle folgen. Die Spal
 | [lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit](https://huggingface.co/lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit) (ohne Denken, Vorgabe des Servers) | oMLX | **2,1** (78 %) | **2,1** (77 %) | 1,3 | 3,9 | 2 | vollständig |
 | [mlx-community/gemma-4-26B-A4B-it-qat-4bit](https://huggingface.co/mlx-community/gemma-4-26B-A4B-it-qat-4bit) (ohne Denken, Vorgabe des Servers) | oMLX | **2,1** (78 %) | **2,1** (77 %) | 1,3 | 3,8 | 2 | vollständig |
 | [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (ohne Denken, Vorgabe des Servers) | oMLX | **2,1** (78 %) | **2,4** (71 %) | 1,2 | 3,9 | 2 | vollständig |
-| [mlx-community/gemma-4-26B-A4B-it-qat-q4_0-mlx-aligned](https://huggingface.co/mlx-community/gemma-4-26B-A4B-it-qat-q4_0-mlx-aligned) (ohne Denken, Vorgabe des Servers) | oMLX | **1,2** (96 %) | – | 3,5 | – | 26 | unvollständig (25 von 126, 0 von 66) |
+| [mlx-community/gemma-4-26B-A4B-it-qat-q4_0-mlx-aligned](https://huggingface.co/mlx-community/gemma-4-26B-A4B-it-qat-q4_0-mlx-aligned) (denkt von sich aus) | oMLX | **1,1** (98 %) | – | 4,2 | – | 26 | unvollständig (96 von 126, 0 von 66) |
 
 Note = 6 − 5 × Trefferquote (100 % = 1,0; 80 % = 2,0; 60 % = 3,0). Zeiten sind Mediane über alle Läufe. Braucht ein Modell für eine einzelne Entscheidung mehr als 60 Sekunden, gilt der Fall als falsch.
 <!-- TABELLE:ENDE -->
 
-- **Qwen4** trifft fast jede Entscheidung, auch auf Deutsch, und braucht dafür trotz Denkphase nur rund
-  1,4 Sekunden. Der Test ist für dieses Modell damit fast zu leicht: Unterschiede an der Spitze zeigt er nicht.
-- **gemma-4-26b-a4b-it-4bit ohne Denken** fragt zu oft um Bestätigung, obwohl nur das Veröffentlichen
-  bestätigungspflichtig ist. Das kostet in beiden Arten die meisten Punkte.
-- **Dasselbe gemma mit Denken** entscheidet im Einzelfall fast so gut wie Qwen4 (95 %), bei ganzen Aufgaben
-  aber kaum besser als ohne Denken (77 %): Bei ergebnislosen Suchen sucht es immer weiter, statt aufzugeben,
-  und nach fertig gebauten Webseiten fragt es, ob es veröffentlichen soll, statt fertig zu melden.
-- **gemma-4-31B 6bit ohne Denken** hat alle 126 Einzelentscheidungen richtig und 91 % der ganzen Aufgaben,
-  braucht aber rund 8 Sekunden je Entscheidung, etwa das Sechsfache von Qwen4. Seine einzigen Fehler: Nach
-  fertig gebauter und getesteter Webseite fragt es „Soll ich veröffentlichen?“, statt fertig zu melden.
-  Lässt man das durchgehen, kommt es auf 100 % (siehe [ERGEBNISSE.md](ERGEBNISSE.md), letzte Spalte bei Art 2).
+- **Qwen4** versteht deutsche Anfragen sehr gut, obwohl es schwaches Deutsch schreibt. Der Test ist für dieses
+  Modell fast zu leicht: Unterschiede an der Spitze zeigt er nicht.
+- **gemma-4-31B 6bit** plant ohne Denken fast so gut (100 % / 91 %), braucht aber rund 8 Sekunden je
+  Entscheidung, das Sechsfache von Qwen4. Seine einzigen Fehler: Nach fertig gebauter und getesteter Webseite
+  fragt es „Soll ich veröffentlichen?“, statt fertig zu melden.
+- **gemma-4-26B ohne Denken** fragt zu oft um Bestätigung und kommt nur auf 71 bis 82 %. 8 Bit ist etwa
+  5 bis 10 Prozentpunkte besser als 4 Bit, die beiden QAT-Varianten liefern identische Ergebnisse.
+- **gemma-4-26B mit Denken** entscheidet im Einzelfall fast so gut wie Qwen4 (95 %), scheitert bei ganzen
+  Aufgaben aber oft (77 %): Bei ergebnislosen Suchen sucht es bis zur Schrittgrenze weiter.
+- **q4_0-mlx-aligned** denkt von sich aus (rund 340 Denk-Token je Entscheidung) und liegt deshalb bei den
+  Einzelentscheidungen hoch; der Lauf wurde nach Art 1 abgebrochen, die ganzen Aufgaben fehlen.
 - Alle Tabellen: [ERGEBNISSE.md](ERGEBNISSE.md). Ablauf und Korrekturen: [PROTOKOLL.md](PROTOKOLL.md).
 
 ## Wie getestet wird

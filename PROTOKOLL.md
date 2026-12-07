@@ -172,3 +172,15 @@ Reihenfolge, nacheinander, damit sich die Modelle nicht gegenseitig bremsen:
   nach einer Reparatur. `run_tests` und `publish` sind dort jetzt ausgenommen. Die Noten ändert das nicht.
 - Runde 2 hat begonnen (gemma-4-26B-A4B-it-MLX-8bit). Der Schritt „31B mit Denken“ wurde wie geplant ans
   Ende verschoben.
+
+### 13:50 Test beendet
+
+- Ergebnisse der 26B-Varianten ohne Denken: 8bit 83 % / 82 %, beide QAT-4bit 78 % / 77 % (identisch),
+  4bit 78 % / 71 %. 8 Bit bringt 5 bis 10 Prozentpunkte, Denken deutlich mehr.
+- gemma-4-26B-A4B-it-qat-q4_0-mlx-aligned denkt auch ohne Einschalten von sich aus (Median 336 Denk-Token,
+  4,2 Sekunden je Entscheidung) und kam bei Art 1 auf 98 %. Art 2 wurde nicht mehr gemessen.
+- Entscheidung: Die übrigen Läufe wurden abgebrochen, weil der Trend eindeutig ist und Qwen4 vorn liegt.
+  Nicht mehr getestet: mxfp4, die 31B-Varianten 5bit, mlx-community 6bit und heretic, alle 26B-Varianten mit
+  Denken außer dem 4bit, das 31B mit Denken und die Basismodelle.
+- Fazit: Qwen4-35B-A3B-8bit eignet sich für beide Orchestrator-Rollen, ohne Denken als schneller, mit Denken
+  als starker Orchestrator.
