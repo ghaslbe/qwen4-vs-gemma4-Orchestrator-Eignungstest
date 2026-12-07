@@ -1,0 +1,98 @@
+{
+ "mlx-community--Qwen4-35B-A3B-8bit": {
+  "anzeige": "mlx-community/Qwen4-35B-A3B-8bit",
+  "hf": "mlx-community/Qwen4-35B-A3B-8bit",
+  "einstellung": "mit Denken, Vorgabe des Servers",
+  "kurz": "Qwen4 Denken"
+ },
+ "mlx-community--Qwen4-35B-A3B-8bit@denken-aus": {
+  "anzeige": "mlx-community/Qwen4-35B-A3B-8bit",
+  "hf": "mlx-community/Qwen4-35B-A3B-8bit",
+  "einstellung": "ohne Denken",
+  "kurz": "Qwen4"
+ },
+ "gemma-4-26b-a4b-it-4bit": {
+  "anzeige": "mlx-community/gemma-4-26b-a4b-it-4bit",
+  "hf": "mlx-community/gemma-4-26b-a4b-it-4bit",
+  "einstellung": "ohne Denken, Vorgabe des Servers",
+  "kurz": "gemma 26B 4bit"
+ },
+ "gemma-4-26b-a4b-it-4bit@denken-an": {
+  "anzeige": "mlx-community/gemma-4-26b-a4b-it-4bit",
+  "hf": "mlx-community/gemma-4-26b-a4b-it-4bit",
+  "einstellung": "mit Denken",
+  "kurz": "gemma 26B 4bit Denken"
+ },
+ "gemma-4-31B-it-MLX-6bit": {
+  "anzeige": "lmstudio-community/gemma-4-31B-it-MLX-6bit",
+  "hf": "lmstudio-community/gemma-4-31B-it-MLX-6bit",
+  "einstellung": "ohne Denken, Vorgabe des Servers",
+  "kurz": "gemma 31B 6bit"
+ },
+ "gemma-4-31B-it-MLX-6bit@denken-an": {
+  "anzeige": "lmstudio-community/gemma-4-31B-it-MLX-6bit",
+  "hf": "lmstudio-community/gemma-4-31B-it-MLX-6bit",
+  "einstellung": "mit Denken",
+  "kurz": "gemma 31B 6bit Denken"
+ },
+ "gemma-4-26B-A4B-it-MLX-8bit": {
+  "anzeige": "lmstudio-community/gemma-4-26B-A4B-it-MLX-8bit",
+  "hf": "lmstudio-community/gemma-4-26B-A4B-it-MLX-8bit",
+  "einstellung": "ohne Denken, Vorgabe des Servers",
+  "kurz": "gemma 26B 8bit"
+ },
+ "gemma-4-26B-A4B-it-QAT-MLX-4bit": {
+  "anzeige": "lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit",
+  "hf": "lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit",
+  "einstellung": "ohne Denken, Vorgabe des Servers",
+  "kurz": "gemma 26B QAT (lmstudio)"
+ },
+ "gemma-4-26B-A4B-it-qat-4bit": {
+  "anzeige": "mlx-community/gemma-4-26B-A4B-it-qat-4bit",
+  "hf": "mlx-community/gemma-4-26B-A4B-it-qat-4bit",
+  "einstellung": "ohne Denken, Vorgabe des Servers",
+  "kurz": "gemma 26B QAT (mlx)"
+ },
+ "gemma-4-26B-A4B-it-qat-q4_0-mlx-aligned": {
+  "anzeige": "mlx-community/gemma-4-26B-A4B-it-qat-q4_0-mlx-aligned",
+  "hf": "mlx-community/gemma-4-26B-A4B-it-qat-q4_0-mlx-aligned",
+  "einstellung": "ohne Denken, Vorgabe des Servers",
+  "kurz": "gemma 26B q4_0"
+ },
+ "gemma-4-26b-a4b-it-mxfp4": {
+  "anzeige": "mlx-community/gemma-4-26b-a4b-it-mxfp4",
+  "hf": "mlx-community/gemma-4-26b-a4b-it-mxfp4",
+  "einstellung": "ohne Denken, Vorgabe des Servers",
+  "kurz": "gemma 26B mxfp4"
+ },
+ "gemma-4-26b-a4b-mxfp4": {
+  "anzeige": "mlx-community/gemma-4-26b-a4b-mxfp4",
+  "hf": "mlx-community/gemma-4-26b-a4b-mxfp4",
+  "einstellung": "ohne Denken, Vorgabe des Servers",
+  "kurz": "gemma 26B Basis"
+ },
+ "gemma-4-31B-it-MLX-5bit": {
+  "anzeige": "lmstudio-community/gemma-4-31B-it-MLX-5bit",
+  "hf": "lmstudio-community/gemma-4-31B-it-MLX-5bit",
+  "einstellung": "ohne Denken, Vorgabe des Servers",
+  "kurz": "gemma 31B 5bit"
+ },
+ "gemma-4-31b-it-6bit": {
+  "anzeige": "mlx-community/gemma-4-31b-it-6bit",
+  "hf": "mlx-community/gemma-4-31b-it-6bit",
+  "einstellung": "ohne Denken, Vorgabe des Servers",
+  "kurz": "gemma 31B 6bit (mlx)"
+ },
+ "gemma-4-31b-8bit": {
+  "anzeige": "mlx-community/gemma-4-31b-8bit",
+  "hf": "mlx-community/gemma-4-31b-8bit",
+  "einstellung": "ohne Denken, Vorgabe des Servers",
+  "kurz": "gemma 31B Basis 8bit"
+ },
+ "gemma-4-31b-it-uncensored-heretic-ara-MLX-6bit-int6-affine": {
+  "anzeige": "zecanard/gemma-4-31b-it-uncensored-heretic-ara-MLX-6bit-int6-affine",
+  "hf": "zecanard/gemma-4-31b-it-uncensored-heretic-ara-MLX-6bit-int6-affine",
+  "einstellung": "ohne Denken, Vorgabe des Servers",
+  "kurz": "gemma 31B heretic"
+ }
+}
