@@ -124,3 +124,12 @@ Reihenfolge, nacheinander, damit sich die Modelle nicht gegenseitig bremsen:
 - Beim 31B kostet Denken sehr viel Zeit (rund 20 Token/s). Vorerst läuft nur das 6-Bit-Modell mit Denken.
 - Die README-Tabelle wird jetzt aus der Auswertung erzeugt und zeigt in der Spalte „Stand“, welche Läufe
   vollständig sind.
+
+### 12:12 Zeitlimit: 120 Sekunden je Entscheidung
+
+- Vorgabe: Wer für eine Entscheidung länger als 120 Sekunden braucht, ist raus.
+- Umsetzung: Das Laufskript bricht einen Modellaufruf nach 120 Sekunden ab; die Bewertung zählt jeden Fall
+  als falsch, in dem ein einzelner Modellaufruf länger gedauert hat. Bei Art 2 gilt das je Schritt, nicht
+  für die ganze Aufgabe.
+- Die Gesamttabelle zeigt jetzt zusätzlich die längste einzelne Entscheidung je Modell.
+- Bisher weit darunter: Qwen4 höchstens 10 Sekunden, gemma-4-26b-a4b-it-4bit mit Denken höchstens 42 Sekunden.

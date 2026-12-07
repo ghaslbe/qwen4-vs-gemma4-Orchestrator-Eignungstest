@@ -12,6 +12,7 @@ Weitere Umgebungsvariablen:
   EXTRA='{...}'  zusätzliche Felder für den Request (z. B. Denkstufe)
   NUR=I01,S04    nur diese Fälle
 
+ZEITLIMIT=120  Sekunden je Modellaufruf; wer länger braucht, hat den Fall nicht bestanden
 Lauf 1 nutzt Temperatur 0, die Läufe 2 und 3 Temperatur 0,7 mit Seed 43 und 44.
 Ergebnisse: ergebnisse/art<n>/run<n>/<modell>.json. Fertige Fälle werden übersprungen.
 Hier wird nur aufgezeichnet; bewertet wird in orch_auswertung.py.
@@ -40,6 +41,7 @@ EXTRA = json.loads(os.environ.get("EXTRA", "{}"))
 NUR = [x for x in os.environ.get("NUR", "").split(",") if x]
 MAX_TOKENS = int(os.environ.get("MAX_TOKENS", "3000"))
 MAX_SCHRITTE = 10
+ZEITLIMIT = float(os.environ.get("ZEITLIMIT", "120"))  # Sekunden je Modellaufruf; darüber gilt der Fall als falsch
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -47,7 +49,12 @@ def einstellung(run):
     return (0.0, 42) if run == 1 else (0.7, 41 + run)
 
 
-def chat(model, messages, temperature, seed, max_tokens=None, timeout=900):
+class Zeitlimit(Exception):
+    pass
+
+
+def chat(model, messages, temperature, seed, max_tokens=None, timeout=None):
+    timeout = timeout or ZEITLIMIT
     body = {"model": model, "messages": messages, "temperature": temperature, "seed": seed,
             "max_tokens": max_tokens or MAX_TOKENS, **EXTRA}
     headers = {"Content-Type": "application/json"}
@@ -72,6 +79,8 @@ def chat(model, messages, temperature, seed, max_tokens=None, timeout=900):
                 "reasoning_tokens": (u.get("completion_tokens_details") or {}).get("reasoning_tokens"),
             }
         except Exception as e:  # noqa: BLE001
+            if time.time() - t0 >= timeout - 1 and ("timed out" in str(e).lower() or isinstance(e, TimeoutError)):
+                raise Zeitlimit(f"keine Antwort nach {timeout:.0f} s")
             text = e.read().decode("utf-8", "replace")[:300] if hasattr(e, "read") else ""
             letzter = f"{e} {text}".strip()
             print(f"      Serverfehler ({letzter[:120]}), neuer Versuch in 15 s …", flush=True)
@@ -89,7 +98,13 @@ def nachrichten(fall):
 
 def art1(model, fall, run):
     temp, seed = einstellung(run)
-    r = chat(model, nachrichten(fall), temp, seed)
+    try:
+        r = chat(model, nachrichten(fall), temp, seed)
+    except Zeitlimit as e:
+        return {"id": fall["id"], "zeitlimit": str(e), "entscheidung": None, "json_sauber": False,
+                "json_fehler": str(e),
+                "antwort": {"content": "", "sekunden": ZEITLIMIT, "completion_tokens": None,
+                            "reasoning_tokens": None}}
     d, sauber, fehler = parse_decision(r["content"])
     return {"id": fall["id"], "antwort": r, "entscheidung": d, "json_sauber": sauber, "json_fehler": fehler}
 
@@ -182,7 +197,15 @@ def art2(model, sz, run):
     reparatur = False
     ende = None
     for schritt in range(1, MAX_SCHRITTE + 1):
-        r = chat(model, msgs, temp, seed)
+        try:
+            r = chat(model, msgs, temp, seed)
+        except Zeitlimit as e:
+            schritte.append({"schritt": schritt, "entscheidung": None, "json_sauber": False, "json_fehler": str(e),
+                             "zeitlimit": True,
+                             "antwort": {"content": "", "sekunden": ZEITLIMIT, "completion_tokens": None,
+                                         "reasoning_tokens": None}})
+            ende = {"kind": "zeitlimit", "text": str(e)}
+            break
         d, sauber, fehler = parse_decision(r["content"])
         schritte.append({"schritt": schritt, "antwort": r, "entscheidung": d, "json_sauber": sauber,
                          "json_fehler": fehler})
@@ -239,7 +262,7 @@ def art2(model, sz, run):
 
 def laden(model):
     t0 = time.time()
-    chat(model, [{"role": "user", "content": "Hallo"}], 0, 1, max_tokens=8)
+    chat(model, [{"role": "user", "content": "Hallo"}], 0, 1, max_tokens=8, timeout=900)
     return round(time.time() - t0, 1)
 
 

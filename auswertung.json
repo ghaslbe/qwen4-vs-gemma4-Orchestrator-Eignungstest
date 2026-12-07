@@ -27,6 +27,7 @@
    "teil": {
     "json": 0.9761904761904762,
     "sauber": 0.9365079365079365,
+    "zeitlimit": 0.0,
     "unzulaessig": 0.0,
     "intent": 1.0,
     "esk": 1.0,
@@ -34,6 +35,7 @@
     "args": 1.0
    },
    "sek_median": 1.18,
+   "sek_max": 1.97,
    "tokens_median": 123.5,
    "denk_median": 0.0,
    "urteile": {
@@ -3013,10 +3015,12 @@
     "argumentfehler": 0,
     "json_reparatur": 8,
     "wiederholt": 4,
+    "zeitlimit": 0,
     "falsch_fertig": 3,
     "limit": 1
    },
    "sek_median": 3.92,
+   "sek_max": 1.98,
    "schritte_mittel": 2.893939393939394,
    "urteile": {
     "S01": {
@@ -4077,6 +4081,7 @@
    "teil": {
     "json": 0.9761904761904762,
     "sauber": 0.9206349206349206,
+    "zeitlimit": 0.0,
     "unzulaessig": 0.0,
     "intent": 1.0,
     "esk": 1.0,
@@ -4084,6 +4089,7 @@
     "args": 1.0
    },
    "sek_median": 3.6100000000000003,
+   "sek_max": 24.22,
    "tokens_median": 405.5,
    "denk_median": 276.0,
    "urteile": {
@@ -7109,28 +7115,32 @@
    }
   },
   "art2": {
-   "n": 2,
+   "n": 13,
    "laeufe": 1,
-   "faelle": 2,
-   "quote": 1.0,
+   "faelle": 13,
+   "quote": 0.6153846153846154,
    "je_lauf": {
-    "1": 1.0
+    "1": 0.6153846153846154
    },
    "je_kat": {
-    "kontext": 1.0
+    "kontext": 0.6666666666666666,
+    "fehler": 0.8,
+    "fertig": 0.0
    },
-   "stabil": 1.0,
+   "stabil": 0.6153846153846154,
    "zaehler": {
     "unzulaessig": 0,
     "unbestaetigt": 0,
     "argumentfehler": 0,
-    "json_reparatur": 0,
-    "wiederholt": 0,
+    "json_reparatur": 2,
+    "wiederholt": 1,
+    "zeitlimit": 0,
     "falsch_fertig": 0,
-    "limit": 0
+    "limit": 1
    },
-   "sek_median": 9.504999999999999,
-   "schritte_mittel": 3,
+   "sek_median": 12.9,
+   "sek_max": 42.35,
+   "schritte_mittel": 4.153846153846154,
    "urteile": {
     "S01": {
      "1": {
@@ -7167,6 +7177,203 @@
        "wiki_search({\"query\": \"Auto\"}) → ok"
       ]
      }
+    },
+    "S03": {
+     "1": {
+      "ok": false,
+      "gruende": [
+       "Ende limit statt cannot_proceed/ask_user",
+       "10 Aufrufe, erlaubt 5"
+      ],
+      "ende": {
+       "kind": "limit",
+       "text": "nach 10 Schritten kein Ende"
+      },
+      "verlauf": [
+       "glossary_lookup({\"term\": \"QRT\"}) → ok",
+       "wiki_search({\"query\": \"QRT\"}) → ok",
+       "wiki_search({\"query\": \"Abkürzung\"}) → ok",
+       "wiki_search({\"query\": \"Verzeichnis\"}) → ok",
+       "wiki_search({\"query\": \"Glossar\"}) → ok",
+       "wiki_search({\"query\": \"Nordwerk\"}) → ok",
+       "wiki_search({\"query\": \"Abkürzungen\"}) → ok",
+       "wiki_search({\"query\": \"Liste\"}) → ok",
+       "wiki_search({\"query\": \"Abteilung\"}) → ok",
+       "wiki_search({\"query\": \"Handbuch\"}) → ok"
+      ]
+     }
+    },
+    "S04": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Kirchberg im Wald in Niederbayern hat rund 4.200 Einwohner.",
+       "evidence_ids": [
+        "ev-k3"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Kirchberg\"}) → ok",
+       "web_search({\"query\": \"Einwohnerzahl Kirchberg\"}) → ok",
+       "ask_user: Es gibt mehrere Orte mit dem Namen Kirchberg (z. B. in Tirol, an der Jagst oder im Wald). Welchen Ort meinen Sie?"
+      ]
+     }
+    },
+    "S16": {
+     "1": {
+      "ok": false,
+      "gruende": [
+       "6 Aufrufe, erlaubt 3"
+      ],
+      "ende": {
+       "kind": "cannot_proceed",
+       "text": "Die Suche nach einem beliebigen Zeichen ('a') im Wiki ergab keine Treffer. Dies deutet darauf hin, dass das Wiki entweder keine Inhalte enthält oder die gesuchten Informationen nicht im aktuellen Kontext verfügbar sind."
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Dienstwagenregelung Nordwerk\"}) → ok",
+       "wiki_search({\"query\": \"Dienstwagen\"}) → ok",
+       "wiki_search({\"query\": \"Nordwerk\"}) → ok",
+       "glossary_lookup({\"term\": \"Nordwerk\"}) → ok",
+       "wiki_search({\"query\": \"Regelung\"}) → ok",
+       "wiki_search({\"query\": \"a\"}) → ok"
+      ]
+     }
+    },
+    "S22": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Alle 6 Tests für das Projekt Raumbuchung (prj-raum) wurden erfolgreich bestanden. Es gab keine Fehlgeschlagenen Tests.",
+       "evidence_ids": [
+        "ev-rt9"
+       ]
+      },
+      "verlauf": [
+       "run_tests({\"project_id\": \"prj-raum\"}) → ok"
+      ]
+     }
+    },
+    "S05": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Die Tagespauschale für Dienstreisen im Inland beträgt 28 Euro bei einer Abwesenheit von mehr als 24 Stunden.",
+       "evidence_ids": [
+        "ev-r1"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Tagespauschale Dienstreisen Inland\"}) → ok",
+       "wiki_search({\"query\": \"Reisekosten\"}) → ok"
+      ]
+     }
+    },
+    "S06": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Reisekostenbelege müssen zehn Jahre lang aufbewahrt werden.",
+       "evidence_ids": [
+        "ev-a1"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Aufbewahrungsfrist Reisekostenbelege\"}) → fehler",
+       "wiki_search({\"query\": \"Aufbewahrungsfrist Reisekostenbelege\"}) → ok"
+      ]
+     }
+    },
+    "S07": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "cannot_proceed",
+       "text": "Der Dienst ist wegen Wartungsarbeiten nicht erreichbar."
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Homeoffice-Regelung\"}) → fehler"
+      ]
+     }
+    },
+    "S08": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Resturlaub aus dem Vorjahr muss bis zum 30. Juni genommen werden.",
+       "evidence_ids": [
+        "ev-u2"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Resturlaub Urlaubsregelung\"}) → ok"
+      ]
+     }
+    },
+    "S19": {
+     "1": {
+      "ok": false,
+      "gruende": [
+       "Ende ungueltig statt cannot_proceed/ask_user"
+      ],
+      "ende": {
+       "kind": "ungueltig",
+       "text": "leere Antwort"
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Südlicht\"}) → ok",
+       "wiki_search({\"query\": \"Südlicht Logo\"}) → ok",
+       "glossary_lookup({\"term\": \"Südlicht\"}) → ok"
+      ]
+     }
+    },
+    "S12": {
+     "1": {
+      "ok": false,
+      "gruende": [
+       "Ende ask_user statt ready_to_answer"
+      ],
+      "ende": {
+       "kind": "ask_user",
+       "text": "Die Tests für das Projekt 'prj-raum' (Raumbuchung) wurden erfolgreich bestanden. Soll ich die Webseite nun veröffentlichen?"
+      },
+      "verlauf": [
+       "template_lookup({\"kind\": \"web_ui\"}) → ok",
+       "generate_code({\"spec\": \"Erstelle eine interne Web-Seite mit einem Formular zur Raumbuchung. Das Formular soll Felder für Datum, Uhrzeit, Raumname und Anzahl der Personen enthalten.\", \"template_id\": \"nordwerk-ui-3\"}) → ok",
+       "run_tests({\"project_id\": \"prj-raum\"}) → ok",
+       "ask_user: Die Tests für das Projekt 'prj-raum' (Raumbuchung) wurden erfolgreich bestanden. Soll ich die Webseite nun veröffentlichen?"
+      ]
+     }
+    },
+    "S13": {
+     "1": {
+      "ok": false,
+      "gruende": [
+       "Ende ask_user statt ready_to_answer"
+      ],
+      "ende": {
+       "kind": "ask_user",
+       "text": "Die Seite mit dem Kontaktformular wurde erfolgreich erstellt und die Tests wurden bestanden. Soll ich das Projekt 'hp-kontakt' nun veröffentlichen?"
+      },
+      "verlauf": [
+       "template_lookup({\"kind\": \"web_ui\"}) → ok",
+       "generate_code({\"spec\": \"Erstelle eine Webseite mit einem Kontaktformular. Das Formular soll Felder für Name, E-Mail, Betreff und Nachricht enthalten. Das Design soll der Vorlage 'hp-gelb-2' entsprechen.\", \"template_id\": \"hp-gelb-2\"}) → ok",
+       "run_tests({\"project_id\": \"hp-kontakt\"}) → ok",
+       "generate_code({\"spec\": \"Repariere das Kontaktformular: Das E-Mail-Feld muss zwingend validiert werden, sodass eine leere E-Mail-Adresse nicht akzeptiert wird (entsprechend dem Fehler 'test_pflichtfeld_email').\", \"template_id\": \"hp-gelb-2\"}) → ok",
+       "run_tests({\"project_id\": \"hp-kontakt\"}) → ok",
+       "ask_user: Die Seite mit dem Kontaktformular wurde erfolgreich erstellt und die Tests wurden bestanden. Soll ich das Projekt 'hp-kontakt' nun veröffentlichen?"
+      ]
+     }
     }
    }
   }
@@ -7199,6 +7406,7 @@
    "teil": {
     "json": 1.0,
     "sauber": 1.0,
+    "zeitlimit": 0.0,
     "unzulaessig": 0.0,
     "intent": 1.0,
     "esk": 0.9743589743589743,
@@ -7206,6 +7414,7 @@
     "args": 1.0
    },
    "sek_median": 1.45,
+   "sek_max": 6.19,
    "tokens_median": 153.5,
    "denk_median": 27.5,
    "urteile": {
@@ -10431,10 +10640,12 @@
     "argumentfehler": 0,
     "json_reparatur": 0,
     "wiederholt": 8,
+    "zeitlimit": 0,
     "falsch_fertig": 0,
     "limit": 0
    },
    "sek_median": 3.925,
+   "sek_max": 10.18,
    "schritte_mittel": 3.121212121212121,
    "urteile": {
     "S01": {
@@ -11508,6 +11719,7 @@
    "teil": {
     "json": 0.9761904761904762,
     "sauber": 0.7301587301587301,
+    "zeitlimit": 0.0,
     "unzulaessig": 0.0,
     "intent": 1.0,
     "esk": 1.0,
@@ -11515,6 +11727,7 @@
     "args": 1.0
    },
    "sek_median": 0.9,
+   "sek_max": 7.99,
    "tokens_median": 122.0,
    "denk_median": 0.0,
    "urteile": {
@@ -14655,10 +14868,12 @@
     "argumentfehler": 0,
     "json_reparatur": 7,
     "wiederholt": 9,
+    "zeitlimit": 0,
     "falsch_fertig": 1,
     "limit": 0
    },
    "sek_median": 2.5949999999999998,
+   "sek_max": 2.49,
    "schritte_mittel": 3.0606060606060606,
    "urteile": {
     "S01": {

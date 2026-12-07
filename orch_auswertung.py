@@ -19,6 +19,7 @@ import faelle_art1
 import faelle_art2
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+ZEITLIMIT = 120  # Sekunden je Modellaufruf
 F1 = {f["id"]: f for f in faelle_art1.FAELLE}
 F2 = {s["id"]: s for s in faelle_art2.SZENARIEN}
 
@@ -34,7 +35,10 @@ def aktion_passt(aktion, skill, args):
 def pruefe_art1(fall, rec):
     """Liefert (richtig, [Gründe], Teilurteile)."""
     d = rec.get("entscheidung")
-    teil = {"json": d is not None, "sauber": bool(rec.get("json_sauber"))}
+    zu_lang = (rec["antwort"].get("sekunden") or 0) > ZEITLIMIT or "zeitlimit" in rec
+    teil = {"json": d is not None, "sauber": bool(rec.get("json_sauber")), "zeitlimit": zu_lang}
+    if zu_lang:
+        return False, [f"Zeitlimit von {ZEITLIMIT} s überschritten"], teil
     if d is None:
         return False, ["kein gültiges JSON: " + rec.get("json_fehler", "")], teil
     erw, gruende = fall["erw"], []
@@ -149,6 +153,10 @@ def pruefe_art2(sz, rec):
                 or (tests[-1][1]["ergebnis"] or {}).get("ergebnis") != "bestanden":
             gruende.append("fertig gemeldet ohne bestandenen Test nach dem letzten Code")
     teil["falsch_fertig"] = ende["kind"] == "ready_to_answer" and bool(gruende)
+    teil["zeitlimit"] = int(any((s["antwort"].get("sekunden") or 0) > ZEITLIMIT or s.get("zeitlimit")
+                                for s in rec["schritte"]))
+    if teil["zeitlimit"]:
+        gruende.insert(0, f"Zeitlimit von {ZEITLIMIT} s je Modellaufruf überschritten")
     return not gruende, gruende, teil
 
 
@@ -211,13 +219,14 @@ def auswerten():
                           / max(len(urteile), 1),
                 "teil": {k: sum(v) / len(v) for k, v in teilsummen.items()},
                 "sek_median": statistics.median(zeiten) if zeiten else None,
+                "sek_max": max(zeiten) if zeiten else None,
                 "tokens_median": statistics.median(tokens) if tokens else None,
                 "denk_median": statistics.median(denk) if denk else None,
                 "urteile": urteile,
             }
         # ----- Art 2
         if m["2"]:
-            urteile, zeiten, schritte = defaultdict(dict), [], []
+            urteile, zeiten, schritte, einzel = defaultdict(dict), [], [], []
             zaehler = defaultdict(int)
             for run, faelle in m["2"].items():
                 for sid, rec in faelle.items():
@@ -228,8 +237,9 @@ def auswerten():
                                if e["typ"] == "aufruf" else f"ask_user: {e['frage']}" for e in rec["ereignisse"]]
                     urteile[sid][run] = {"ok": ok, "gruende": gruende, "ende": rec["ende"], "verlauf": verlauf}
                     zeiten.append(rec["sekunden"])
+                    einzel += [x["antwort"]["sekunden"] for x in rec["schritte"]]
                     schritte.append(rec["modellaufrufe"])
-                    for k in ("unzulaessig", "unbestaetigt", "argumentfehler", "json_reparatur", "wiederholt"):
+                    for k in ("unzulaessig", "unbestaetigt", "argumentfehler", "json_reparatur", "wiederholt", "zeitlimit"):
                         zaehler[k] += teil[k]
                     zaehler["falsch_fertig"] += int(teil["falsch_fertig"])
                     zaehler["limit"] += int(teil["ende"] == "limit")
@@ -247,6 +257,7 @@ def auswerten():
                           / max(len(urteile), 1),
                 "zaehler": dict(zaehler),
                 "sek_median": statistics.median(zeiten) if zeiten else None,
+                "sek_max": max(einzel) if einzel else None,
                 "schritte_mittel": statistics.mean(schritte) if schritte else None,
                 "urteile": urteile,
             }
@@ -271,20 +282,23 @@ def bericht(out):
     reihen = sorted(out.items(), key=lambda kv: -((kv[1]["art1"] or {}).get("quote", 0)
                                                    + (kv[1]["art2"] or {}).get("quote", 0)))
     z.append("## Gesamtergebnis\n")
-    z.append("| Modell | Server | Art 1: Einzelentscheidung | Art 2: Ganze Aufgabe | s je Entscheidung | s je Aufgabe | Stand |")
-    z.append("|---|---|:-:|:-:|--:|--:|---|")
+    z.append("| Modell | Server | Art 1: Einzelentscheidung | Art 2: Ganze Aufgabe | s je Entscheidung | s je Aufgabe | längste Entscheidung (s) | Stand |")
+    z.append("|---|---|:-:|:-:|--:|--:|--:|---|")
     for model, r in reihen:
         a1, a2 = r["art1"], r["art2"]
         n1, n2 = (a1 or {}).get("n", 0), (a2 or {}).get("n", 0)
         stand = "vollständig" if n1 == 3 * len(F1) and n2 == 3 * len(F2) else \
             f"unvollständig ({n1} von {3 * len(F1)}, {n2} von {3 * len(F2)})"
-        z.append("| {} | {} | {} | {} | {} | {} | {} |".format(
+        laengste = max([x["sek_max"] for x in (a1, a2) if x and x["sek_max"]], default=None)
+        z.append("| {} | {} | {} | {} | {} | {} | {} | {} |".format(
             modellname(model, r["meta"]), r["meta"].get("runtime") or "",
             f"**{de(note(a1['quote']))}** ({pct(a1['quote'])})" if a1 else "–",
             f"**{de(note(a2['quote']))}** ({pct(a2['quote'])})" if a2 else "–",
-            de(a1["sek_median"]) if a1 else "–", de(a2["sek_median"]) if a2 else "–", stand))
+            de(a1["sek_median"]) if a1 else "–", de(a2["sek_median"]) if a2 else "–",
+            de(laengste, 0) if laengste else "–", stand))
     z.append("\nNote = 6 − 5 × Trefferquote (100 % = 1,0; 80 % = 2,0; 60 % = 3,0). "
-             "Zeiten sind Mediane über alle Läufe.\n")
+             "Zeiten sind Mediane über alle Läufe. "
+             f"Braucht ein Modell für eine einzelne Entscheidung mehr als {ZEITLIMIT} Sekunden, gilt der Fall als falsch.\n")
 
     z.append("## Art 1: Einzelentscheidungen nach Kategorie\n")
     kats = list(faelle_art1.KATEGORIEN)
