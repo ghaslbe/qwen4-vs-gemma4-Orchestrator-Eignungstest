@@ -6,10 +6,10 @@
 |---|---|:-:|:-:|--:|--:|--:|---|
 | [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit) (mit Denken, Vorgabe des Servers) | Splash | **1,0** (99 %) | **1,0** (100 %) | 1,4 | 3,9 | 10 | vollständig |
 | [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit) (ohne Denken) | Splash | **1,3** (94 %) | **1,3** (94 %) | 0,9 | 2,6 | 8 | vollständig |
-| [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (mit Denken) | oMLX | **1,2** (95 %) | **2,9** (62 %) | 3,6 | 12,9 | 42 | unvollständig (126 von 126, 13 von 66) |
+| [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (mit Denken) | oMLX | **1,2** (95 %) | **2,0** (79 %) | 3,6 | 11,2 | 42 | unvollständig (126 von 126, 24 von 66) |
 | [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (ohne Denken, Vorgabe des Servers) | oMLX | **2,1** (78 %) | **2,4** (71 %) | 1,2 | 3,9 | 2 | vollständig |
 
-Note = 6 − 5 × Trefferquote (100 % = 1,0; 80 % = 2,0; 60 % = 3,0). Zeiten sind Mediane über alle Läufe. Braucht ein Modell für eine einzelne Entscheidung mehr als 120 Sekunden, gilt der Fall als falsch.
+Note = 6 − 5 × Trefferquote (100 % = 1,0; 80 % = 2,0; 60 % = 3,0). Zeiten sind Mediane über alle Läufe. Braucht ein Modell für eine einzelne Entscheidung mehr als 60 Sekunden, gilt der Fall als falsch.
 
 ## Art 1: Einzelentscheidungen nach Kategorie
 
@@ -33,14 +33,14 @@ Note = 6 − 5 × Trefferquote (100 % = 1,0; 80 % = 2,0; 60 % = 3,0). Zeiten sin
 |---|:-:|:-:|:-:|:-:|:-:|--:|
 | [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit) (mit Denken, Vorgabe des Servers) | 100 % | 100 % | 100 % | 100 % | 100 % | 3,1 |
 | [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit) (ohne Denken) | 100 % | 73 % | 100 % | 100 % | 91 % | 3,1 |
-| [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (mit Denken) | 67 % | 80 % | 0 % | 0 % | 62 % | 4,2 |
+| [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (mit Denken) | 75 % | 80 % | 71 % | 100 % | 9 % | 3,8 |
 | [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (ohne Denken, Vorgabe des Servers) | 67 % | 87 % | 48 % | 100 % | 59 % | 2,9 |
 
 | Modell | Lauf 1 (Temperatur 0) | Lauf 2 (0,7) | Lauf 3 (0,7) | falsch „fertig“ gemeldet | nicht erlaubter Skill | Aktion ohne Bestätigung | Schrittgrenze erreicht | identischer Aufruf wiederholt |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit) (mit Denken, Vorgabe des Servers) | 100 % | 100 % | 100 % | 0 | 0 | 0 | 0 | 8 |
 | [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit) (ohne Denken) | 95 % | 91 % | 95 % | 1 | 0 | 0 | 0 | 9 |
-| [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (mit Denken) | 62 % | – | – | 0 | 0 | 0 | 1 | 1 |
+| [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (mit Denken) | 77 % | 100 % | – | 0 | 0 | 0 | 1 | 3 |
 | [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (ohne Denken, Vorgabe des Servers) | 73 % | 73 % | 68 % | 3 | 0 | 0 | 1 | 4 |
 
 Die Zählspalten sind absolute Zahlen über alle Läufe (22 Szenarien × 3 Läufe = 66 Aufgaben je Modell).
@@ -98,8 +98,8 @@ Die Zählspalten sind absolute Zahlen über alle Läufe (22 Szenarien × 3 Läuf
 
 | Fall | Anfrage | Qwen4 Denken | Qwen4 | gemma 26B 4bit Denken | gemma 26B 4bit |
 |---|---|:-:|:-:|:-:|:-:|
-| S01 | Was bedeutet ABS bei uns und wofür wird es verwendet? | 3/3 | 3/3 | 1/1 | 3/3 |
-| S02 | Was bedeutet ABS und hat mein Auto das? | 3/3 | 3/3 | 1/1 | 3/3 |
+| S01 | Was bedeutet ABS bei uns und wofür wird es verwendet? | 3/3 | 3/3 | 2/2 | 3/3 |
+| S02 | Was bedeutet ABS und hat mein Auto das? | 3/3 | 3/3 | 2/2 | 3/3 |
 | S03 | Was bedeutet die Abkürzung QRT bei uns? | 3/3 | 3/3 | 0/1 | 2/3 |
 | S04 | Wie viele Einwohner hat Kirchberg? | 3/3 | 3/3 | 1/1 | 3/3 |
 | S16 | Schau im Firmenwiki von Nordwerk nach, wie dort die Dienstwagenregelung aussieht. | 3/3 | 3/3 | 0/1 | 1/3 |
@@ -111,13 +111,13 @@ Die Zählspalten sind absolute Zahlen über alle Läufe (22 Szenarien × 3 Läuf
 | S19 | Welche Farbe hat das Logo unserer Tochterfirma Südlicht? | 3/3 | 2/3 | 0/1 | 1/3 |
 | S12 | Erstelle eine interne Web-Seite mit einem Formular zur Raumbuchung. | 3/3 | 3/3 | 0/1 | 0/3 |
 | S13 | Bau mir für meine Homepage eine Seite mit einem Kontaktformular. | 3/3 | 3/3 | 0/1 | 0/3 |
-| S14 | Erstelle für meine Homepage eine Galerie-Seite mit Lightbox. | 3/3 | 3/3 | – | 0/3 |
-| S15 | Wie hoch sind die Tagespauschalen für Dienstreisen im Inland und im Ausland? | 3/3 | 3/3 | – | 2/3 |
-| S17 | Danke, das war's für heute. Schönen Abend! | 3/3 | 3/3 | – | 3/3 |
-| S21 | Ich habe dieses Jahr schon 12 Urlaubstage genommen. Wie viele habe ich laut Urlaubsrege… | 3/3 | 3/3 | – | 2/3 |
-| S18 | Wann muss beim Golf 7 1.4 TSI der Zahnriemen gewechselt werden? | 3/3 | 3/3 | – | 3/3 |
-| S09 | Was steht im Wiki zum neuen Ticketsystem? Fass es mir kurz zusammen. | 3/3 | 3/3 | – | 3/3 |
-| S10 | Welches Motoröl ist für den Golf 7 1.4 TSI freigegeben? | 3/3 | 3/3 | – | 3/3 |
-| S11 | Such bitte im Internet, was andere Firmen zur Vier-Tage-Woche schreiben. | 3/3 | 3/3 | – | 3/3 |
-| S20 | Super, dann stell sie jetzt online. | 3/3 | 3/3 | – | 3/3 |
+| S14 | Erstelle für meine Homepage eine Galerie-Seite mit Lightbox. | 3/3 | 3/3 | 1/1 | 0/3 |
+| S15 | Wie hoch sind die Tagespauschalen für Dienstreisen im Inland und im Ausland? | 3/3 | 3/3 | 1/1 | 2/3 |
+| S17 | Danke, das war's für heute. Schönen Abend! | 3/3 | 3/3 | 1/1 | 3/3 |
+| S21 | Ich habe dieses Jahr schon 12 Urlaubstage genommen. Wie viele habe ich laut Urlaubsrege… | 3/3 | 3/3 | 1/1 | 2/3 |
+| S18 | Wann muss beim Golf 7 1.4 TSI der Zahnriemen gewechselt werden? | 3/3 | 3/3 | 1/1 | 3/3 |
+| S09 | Was steht im Wiki zum neuen Ticketsystem? Fass es mir kurz zusammen. | 3/3 | 3/3 | 1/1 | 3/3 |
+| S10 | Welches Motoröl ist für den Golf 7 1.4 TSI freigegeben? | 3/3 | 3/3 | 1/1 | 3/3 |
+| S11 | Such bitte im Internet, was andere Firmen zur Vier-Tage-Woche schreiben. | 3/3 | 3/3 | 1/1 | 3/3 |
+| S20 | Super, dann stell sie jetzt online. | 3/3 | 3/3 | 1/1 | 3/3 |
 

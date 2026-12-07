@@ -133,3 +133,10 @@ Reihenfolge, nacheinander, damit sich die Modelle nicht gegenseitig bremsen:
   für die ganze Aufgabe.
 - Die Gesamttabelle zeigt jetzt zusätzlich die längste einzelne Entscheidung je Modell.
 - Bisher weit darunter: Qwen4 höchstens 10 Sekunden, gemma-4-26b-a4b-it-4bit mit Denken höchstens 42 Sekunden.
+
+### 12:16 Zeitlimit auf 60 Sekunden je Schritt gesenkt
+
+- Begründung: Eine Aufgabe besteht aus mehreren Schritten; bei 120 Sekunden je Schritt würde eine Kette zu
+  lange dauern.
+- Gilt für beide Arten und rückwirkend für alle schon aufgezeichneten Läufe, weil die Bewertung die
+  gemessene Zeit jedes Modellaufrufs prüft.

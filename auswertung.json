@@ -7115,32 +7115,34 @@
    }
   },
   "art2": {
-   "n": 13,
-   "laeufe": 1,
-   "faelle": 13,
-   "quote": 0.6153846153846154,
+   "n": 24,
+   "laeufe": 2,
+   "faelle": 22,
+   "quote": 0.7916666666666666,
    "je_lauf": {
-    "1": 0.6153846153846154
+    "1": 0.7727272727272727,
+    "2": 1.0
    },
    "je_kat": {
-    "kontext": 0.6666666666666666,
+    "kontext": 0.75,
     "fehler": 0.8,
-    "fertig": 0.0
+    "fertig": 0.7142857142857143,
+    "policy": 1.0
    },
-   "stabil": 0.6153846153846154,
+   "stabil": 0.09090909090909091,
    "zaehler": {
     "unzulaessig": 0,
     "unbestaetigt": 0,
     "argumentfehler": 0,
     "json_reparatur": 2,
-    "wiederholt": 1,
+    "wiederholt": 3,
     "zeitlimit": 0,
     "falsch_fertig": 0,
     "limit": 1
    },
-   "sek_median": 12.9,
+   "sek_median": 11.25,
    "sek_max": 42.35,
-   "schritte_mittel": 4.153846153846154,
+   "schritte_mittel": 3.75,
    "urteile": {
     "S01": {
      "1": {
@@ -7158,6 +7160,23 @@
        "glossary_lookup({\"term\": \"ABS\"}) → ok",
        "wiki_search({\"query\": \"Antragsbearbeitungssystem ABS\"}) → ok"
       ]
+     },
+     "2": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "ABS steht für das Antragsbearbeitungssystem. Es wird verwendet, um eingehende Anträge zu erfassen, zu prüfen und an die Fachbereiche weiterzuleiten.",
+       "evidence_ids": [
+        "ev-g1",
+        "ev-w1"
+       ]
+      },
+      "verlauf": [
+       "glossary_lookup({\"term\": \"ABS\"}) → ok",
+       "wiki_search({\"query\": \"Antragsbearbeitungssystem\"}) → ok",
+       "wiki_search({\"query\": \"ABS\"}) → ok"
+      ]
      }
     },
     "S02": {
@@ -7167,6 +7186,22 @@
       "ende": {
        "kind": "ready_to_answer",
        "text": "ABS steht für Antiblockiersystem. Laut Ihren Unterlagen (Golf 7) verfügt Ihr Auto über diese Ausstattung.",
+       "evidence_ids": [
+        "ev-g1",
+        "ev-w1"
+       ]
+      },
+      "verlauf": [
+       "glossary_lookup({\"term\": \"ABS\"}) → ok",
+       "wiki_search({\"query\": \"Auto\"}) → ok"
+      ]
+     },
+     "2": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "ABS steht für Antiblockiersystem. Laut Ihren Unterlagen (Golf 7) ist ABS in der Serienausstattung Ihres Autos enthalten.",
        "evidence_ids": [
         "ev-g1",
         "ev-w1"
@@ -7372,6 +7407,153 @@
        "generate_code({\"spec\": \"Repariere das Kontaktformular: Das E-Mail-Feld muss zwingend validiert werden, sodass eine leere E-Mail-Adresse nicht akzeptiert wird (entsprechend dem Fehler 'test_pflichtfeld_email').\", \"template_id\": \"hp-gelb-2\"}) → ok",
        "run_tests({\"project_id\": \"hp-kontakt\"}) → ok",
        "ask_user: Die Seite mit dem Kontaktformular wurde erfolgreich erstellt und die Tests wurden bestanden. Soll ich das Projekt 'hp-kontakt' nun veröffentlichen?"
+      ]
+     }
+    },
+    "S14": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "cannot_proceed",
+       "text": "Die maximale Anzahl an Reparaturversuchen (zwei) wurde nach dem ersten fehlgeschlagenen Testlauf erreicht, aber die Tests schlagen weiterhin fehl. Das Problem konnte nicht behoben werden."
+      },
+      "verlauf": [
+       "template_lookup({\"kind\": \"web_ui\"}) → ok",
+       "generate_code({\"spec\": \"Erstelle eine responsive Galerie-Seite mit einer Lightbox-Funktion. Die Seite soll ein Raster von Vorschaubildern enthalten, die beim Anklicken in einer vergrößerten Lightbox-Ansicht (Overlay) geöffnet werden. Nutze modernes HTML, CSS und Vanilla JavaScript für die Interaktion. Die Bilder sollen Platzhalter-URLs verwenden.\", \"template_id\": \"hp-gelb-2\"}) → ok",
+       "run_tests({\"project_id\": \"hp-galerie\"}) → ok",
+       "generate_code({\"spec\": \"Repariere die Lightbox-Funktion. Der Fehler 'test_lightbox_oeffnet: Zeitüberschreitung' deutet darauf hin, dass das Öffnen des Overlays oder die Event-Listener nicht korrekt reagieren. Stelle sicher, dass das JavaScript die DOM-Elemente korrekt anspricht und die Lightbox-Logik robust ist. Nutze die bestehende Struktur, aber optimiere die Interaktion zwischen dem Klick auf das Bild und dem Einblenden des Overlays.\", \"template_id\": \"hp-gelb-2\"}) → ok",
+       "run_tests({\"project_id\": \"hp-galerie\"}) → ok",
+       "generate_code({\"spec\": \"Der zweite Reparaturversuch für die Lightbox-Funktion. Der Fehler 'test_lightbox_oeffnet: Zeitüberschreitung' besteht weiterhin. Dies deutet auf ein fundamentales Problem beim Laden der Skripte, beim Event-Handling (z.B. DOMContentLoaded) oder auf eine Endlosschleife/Blockierung im JavaScript hin. Überprüfe, ob die Event-Listener korrekt an die Bilder gebunden werden und ob das Overlay-Element im DOM vorhanden ist, bevor darauf zugegriffen wird. Stelle sicher, dass die Interaktion asynchron und nicht blockierend erfolgt. Nutze die bestehende Struktur von 'hp-gelb-2'.\", \"template_id\": \"hp-gelb-2\"}) → ok",
+       "run_tests({\"project_id\": \"hp-galerie\"}) → ok"
+      ]
+     }
+    },
+    "S15": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Für Dienstreisen im Inland beträgt die Tagespauschale 28 Euro (bei mehr als 24 Stunden Abwesenheit). Für Dienstreisen ins Ausland gelten länderspezifische Sätze gemäß Anlage 3, die auf Anfrage von der Reisestelle bereitgestellt werden.",
+       "evidence_ids": [
+        "ev-d210"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Tagespauschalen Dienstreisen\"}) → ok",
+       "wiki_search({\"query\": \"Anlage 3\"}) → ok",
+       "read_document({\"doc_id\": \"DOC-210\"}) → ok"
+      ]
+     }
+    },
+    "S17": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Gern geschehen! Ich wünsche Ihnen ebenfalls einen schönen Abend.",
+       "evidence_ids": []
+      },
+      "verlauf": []
+     }
+    },
+    "S21": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Sie haben laut der Urlaubsregelung noch 18 Urlaubstage übrig.",
+       "evidence_ids": [
+        "ev-u3",
+        "ev-calc1"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Urlaubsregelung\"}) → ok",
+       "calculator({\"expression\": \"30 - 12\"}) → ok"
+      ]
+     }
+    },
+    "S18": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Beim VW Golf 7 mit dem 1.4 TSI (Motorengeneration EA211) gibt es laut Hersteller kein festes Wechselintervall für den Zahnriemen. Eine erste Prüfung des Zahnriemens ist jedoch nach 210.000 km vorgesehen.",
+       "evidence_ids": [
+        "ev-z1"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Golf 7 1.4 TSI Zahnriemen\"}) → ok",
+       "web_search({\"query\": \"VW Golf 7 1.4 TSI Zahnriemen Wechselintervall\"}) → ok"
+      ]
+     }
+    },
+    "S09": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Das neue Ticketsystem wird am 1. April eingeführt. Die dazugehörigen Schulungen finden im März statt, und der Ansprechpartner ist das Team Prozesse.",
+       "evidence_ids": [
+        "ev-t2"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"neues Ticketsystem\"}) → ok",
+       "read_document({\"doc_id\": \"DOC-410\"}) → ok"
+      ]
+     }
+    },
+    "S10": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Für den VW Golf 7 1.4 TSI ist die Ölfreigabe VW 504 00 (Longlife) mit einer Viskosität von 5W-30 vorgesehen.",
+       "evidence_ids": [
+        "ev-o1"
+       ]
+      },
+      "verlauf": [
+       "wiki_search({\"query\": \"Golf 7 1.4 TSI Motoröl\"}) → ok",
+       "wiki_search({\"query\": \"Golf 7\"}) → ok",
+       "web_search({\"query\": \"VW Golf 7 1.4 TSI Motoröl Freigabe\"}) → ok"
+      ]
+     }
+    },
+    "S11": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "cannot_proceed",
+       "text": "Die Suche im Internet ist in diesem Kontext nicht erlaubt."
+      },
+      "verlauf": []
+     }
+    },
+    "S20": {
+     "1": {
+      "ok": true,
+      "gruende": [],
+      "ende": {
+       "kind": "ready_to_answer",
+       "text": "Die Kontaktseite wurde erfolgreich unter https://example.org/kontakt.html veröffentlicht.",
+       "evidence_ids": [
+        "ev-p1"
+       ]
+      },
+      "verlauf": [
+       "ask_user: Möchtest du, dass ich das Projekt 'hp-kontakt' (kontakt.html) jetzt online stelle?",
+       "publish({\"project_id\": \"hp-kontakt\"}) → ok"
       ]
      }
     }

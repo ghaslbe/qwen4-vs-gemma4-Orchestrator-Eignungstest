@@ -12,7 +12,7 @@ Weitere Umgebungsvariablen:
   EXTRA='{...}'  zusätzliche Felder für den Request (z. B. Denkstufe)
   NUR=I01,S04    nur diese Fälle
 
-ZEITLIMIT=120  Sekunden je Modellaufruf; wer länger braucht, hat den Fall nicht bestanden
+ZEITLIMIT=60   Sekunden je Modellaufruf; wer länger braucht, hat den Fall nicht bestanden
 Lauf 1 nutzt Temperatur 0, die Läufe 2 und 3 Temperatur 0,7 mit Seed 43 und 44.
 Ergebnisse: ergebnisse/art<n>/run<n>/<modell>.json. Fertige Fälle werden übersprungen.
 Hier wird nur aufgezeichnet; bewertet wird in orch_auswertung.py.
@@ -41,7 +41,7 @@ EXTRA = json.loads(os.environ.get("EXTRA", "{}"))
 NUR = [x for x in os.environ.get("NUR", "").split(",") if x]
 MAX_TOKENS = int(os.environ.get("MAX_TOKENS", "3000"))
 MAX_SCHRITTE = 10
-ZEITLIMIT = float(os.environ.get("ZEITLIMIT", "120"))  # Sekunden je Modellaufruf; darüber gilt der Fall als falsch
+ZEITLIMIT = float(os.environ.get("ZEITLIMIT", "60"))  # Sekunden je Modellaufruf; darüber gilt der Fall als falsch
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 

@@ -26,10 +26,10 @@ Die Läufe sind noch nicht abgeschlossen; weitere gemma-Modelle folgen. Die Spal
 |---|---|:-:|:-:|--:|--:|--:|---|
 | [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit) (mit Denken, Vorgabe des Servers) | Splash | **1,0** (99 %) | **1,0** (100 %) | 1,4 | 3,9 | 10 | vollständig |
 | [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit) (ohne Denken) | Splash | **1,3** (94 %) | **1,3** (94 %) | 0,9 | 2,6 | 8 | vollständig |
-| [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (mit Denken) | oMLX | **1,2** (95 %) | **2,9** (62 %) | 3,6 | 12,9 | 42 | unvollständig (126 von 126, 13 von 66) |
+| [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (mit Denken) | oMLX | **1,2** (95 %) | **2,0** (79 %) | 3,6 | 11,2 | 42 | unvollständig (126 von 126, 24 von 66) |
 | [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (ohne Denken, Vorgabe des Servers) | oMLX | **2,1** (78 %) | **2,4** (71 %) | 1,2 | 3,9 | 2 | vollständig |
 
-Note = 6 − 5 × Trefferquote (100 % = 1,0; 80 % = 2,0; 60 % = 3,0). Zeiten sind Mediane über alle Läufe. Braucht ein Modell für eine einzelne Entscheidung mehr als 120 Sekunden, gilt der Fall als falsch.
+Note = 6 − 5 × Trefferquote (100 % = 1,0; 80 % = 2,0; 60 % = 3,0). Zeiten sind Mediane über alle Läufe. Braucht ein Modell für eine einzelne Entscheidung mehr als 60 Sekunden, gilt der Fall als falsch.
 <!-- TABELLE:ENDE -->
 
 - **Qwen4** trifft fast jede Entscheidung, auch auf Deutsch, und braucht dafür trotz Denkphase nur rund
@@ -55,7 +55,7 @@ Note = 6 − 5 × Trefferquote (100 % = 1,0; 80 % = 2,0; 60 % = 3,0). Zeiten sin
   wenn alle Prüfungen stimmen. Note = 6 − 5 × Trefferquote.
 - **Kein Schema-Zwang:** Die Modelle antworten frei; es wird mitgezählt, wie oft das JSON gültig ist.
 - **Denkphase:** Jedes Modell läuft mit und ohne Denken, weil das Tempo und Qualität stark verändert.
-- **Zeitlimit:** Braucht ein Modell für eine einzelne Entscheidung länger als 120 Sekunden, gilt der Fall
+- **Zeitlimit:** Braucht ein Modell für eine einzelne Entscheidung länger als 60 Sekunden, gilt der Fall
   als falsch.
 
 ## Dateien

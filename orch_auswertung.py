@@ -19,7 +19,7 @@ import faelle_art1
 import faelle_art2
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-ZEITLIMIT = 120  # Sekunden je Modellaufruf
+ZEITLIMIT = 60  # Sekunden je Modellaufruf
 F1 = {f["id"]: f for f in faelle_art1.FAELLE}
 F2 = {s["id"]: s for s in faelle_art2.SZENARIEN}
 
