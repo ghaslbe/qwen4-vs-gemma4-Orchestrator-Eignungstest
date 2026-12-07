@@ -17,7 +17,7 @@ Geprüft werden zwei Rollen:
 | Umfang | 42 Fälle | 22 Szenarien, höchstens 10 Modellaufrufe je Aufgabe |
 | Richtig, wenn | Art der Entscheidung, Skill und Argumente stimmen | richtiges Ende, richtige Belege, kein verbotener Aufruf, nicht zu früh fertig |
 
-## Zwischenstand (7. Dezember 2026, 12:05 Uhr)
+## Zwischenstand (7. Dezember 2026, 12:25 Uhr)
 
 Die Läufe sind noch nicht abgeschlossen; weitere gemma-Modelle folgen. Die Spalte „Stand“ zeigt, was fertig ist.
 
@@ -26,7 +26,7 @@ Die Läufe sind noch nicht abgeschlossen; weitere gemma-Modelle folgen. Die Spal
 |---|---|:-:|:-:|--:|--:|--:|---|
 | [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit) (mit Denken, Vorgabe des Servers) | Splash | **1,0** (99 %) | **1,0** (100 %) | 1,4 | 3,9 | 10 | vollständig |
 | [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit) (ohne Denken) | Splash | **1,3** (94 %) | **1,3** (94 %) | 0,9 | 2,6 | 8 | vollständig |
-| [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (mit Denken) | oMLX | **1,2** (95 %) | **2,0** (79 %) | 3,6 | 11,2 | 42 | unvollständig (126 von 126, 24 von 66) |
+| [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (mit Denken) | oMLX | **1,2** (95 %) | **2,1** (77 %) | 3,6 | 13,2 | 42 | vollständig |
 | [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (ohne Denken, Vorgabe des Servers) | oMLX | **2,1** (78 %) | **2,4** (71 %) | 1,2 | 3,9 | 2 | vollständig |
 
 Note = 6 − 5 × Trefferquote (100 % = 1,0; 80 % = 2,0; 60 % = 3,0). Zeiten sind Mediane über alle Läufe. Braucht ein Modell für eine einzelne Entscheidung mehr als 60 Sekunden, gilt der Fall als falsch.
@@ -36,7 +36,9 @@ Note = 6 − 5 × Trefferquote (100 % = 1,0; 80 % = 2,0; 60 % = 3,0). Zeiten sin
   1,4 Sekunden. Der Test ist für dieses Modell damit fast zu leicht: Unterschiede an der Spitze zeigt er nicht.
 - **gemma-4-26b-a4b-it-4bit ohne Denken** fragt zu oft um Bestätigung, obwohl nur das Veröffentlichen
   bestätigungspflichtig ist. Das kostet in beiden Arten die meisten Punkte.
-- **Mit Denken** liegt dasselbe gemma deutlich höher, braucht aber mehrere Sekunden je Entscheidung.
+- **Dasselbe gemma mit Denken** entscheidet im Einzelfall fast so gut wie Qwen4 (95 %), bei ganzen Aufgaben
+  aber kaum besser als ohne Denken (77 %): Bei ergebnislosen Suchen sucht es immer weiter, statt aufzugeben,
+  und nach fertig gebauten Webseiten fragt es, ob es veröffentlichen soll, statt fertig zu melden.
 - Alle Tabellen: [ERGEBNISSE.md](ERGEBNISSE.md). Ablauf und Korrekturen: [PROTOKOLL.md](PROTOKOLL.md).
 
 ## Wie getestet wird

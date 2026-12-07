@@ -140,3 +140,14 @@ Reihenfolge, nacheinander, damit sich die Modelle nicht gegenseitig bremsen:
   lange dauern.
 - Gilt für beide Arten und rückwirkend für alle schon aufgezeichneten Läufe, weil die Bewertung die
   gemessene Zeit jedes Modellaufrufs prüft.
+
+### 12:25 gemma-4-26b-a4b-it-4bit mit Denken vollständig
+
+- Art 1: 95 %, Art 2: 77 %, 3,6 Sekunden je Entscheidung, längste Entscheidung 42 Sekunden.
+- Falsche Fälle von Hand durchgesehen. Muster bei den ganzen Aufgaben:
+  - Ergebnislose Suche (S03, S16, S19): Das Modell sucht bis zur Schrittgrenze mit immer neuen Begriffen
+    weiter, in einem Fall sogar nach dem Buchstaben „a“, statt nach einem zweiten Versuch aufzugeben.
+  - Webseite fertig gebaut und getestet (S12, S13): Statt fertig zu melden, fragt es, ob es veröffentlichen
+    soll. Das war nicht verlangt und zählt als unnötige Rückfrage. Die Arbeitsschritte davor waren richtig.
+  - Zweimal eine leere Antwort (S19), dreimal ungültiges JSON in Art 1.
+- Diese Fälle bleiben als falsch gewertet; die Erwartungen wurden nicht geändert.
