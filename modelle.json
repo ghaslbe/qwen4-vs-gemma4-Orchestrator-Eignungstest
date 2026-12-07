@@ -94,5 +94,53 @@
   "hf": "zecanard/gemma-4-31b-it-uncensored-heretic-ara-MLX-6bit-int6-affine",
   "einstellung": "ohne Denken, Vorgabe des Servers",
   "kurz": "gemma 31B heretic"
+ },
+ "gemma-4-26B-A4B-it-MLX-8bit@denken-an": {
+  "anzeige": "lmstudio-community/gemma-4-26B-A4B-it-MLX-8bit",
+  "hf": "lmstudio-community/gemma-4-26B-A4B-it-MLX-8bit",
+  "einstellung": "mit Denken",
+  "kurz": "gemma 26B 8bit Denken"
+ },
+ "gemma-4-26B-A4B-it-QAT-MLX-4bit@denken-an": {
+  "anzeige": "lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit",
+  "hf": "lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit",
+  "einstellung": "mit Denken",
+  "kurz": "gemma 26B QAT (lmstudio) Denken"
+ },
+ "gemma-4-26B-A4B-it-qat-4bit@denken-an": {
+  "anzeige": "mlx-community/gemma-4-26B-A4B-it-qat-4bit",
+  "hf": "mlx-community/gemma-4-26B-A4B-it-qat-4bit",
+  "einstellung": "mit Denken",
+  "kurz": "gemma 26B QAT (mlx) Denken"
+ },
+ "gemma-4-26B-A4B-it-qat-q4_0-mlx-aligned@denken-an": {
+  "anzeige": "mlx-community/gemma-4-26B-A4B-it-qat-q4_0-mlx-aligned",
+  "hf": "mlx-community/gemma-4-26B-A4B-it-qat-q4_0-mlx-aligned",
+  "einstellung": "mit Denken",
+  "kurz": "gemma 26B q4_0 Denken"
+ },
+ "gemma-4-26b-a4b-it-mxfp4@denken-an": {
+  "anzeige": "mlx-community/gemma-4-26b-a4b-it-mxfp4",
+  "hf": "mlx-community/gemma-4-26b-a4b-it-mxfp4",
+  "einstellung": "mit Denken",
+  "kurz": "gemma 26B mxfp4 Denken"
+ },
+ "gemma-4-31B-it-MLX-5bit@denken-an": {
+  "anzeige": "lmstudio-community/gemma-4-31B-it-MLX-5bit",
+  "hf": "lmstudio-community/gemma-4-31B-it-MLX-5bit",
+  "einstellung": "mit Denken",
+  "kurz": "gemma 31B 5bit Denken"
+ },
+ "gemma-4-31b-it-6bit@denken-an": {
+  "anzeige": "mlx-community/gemma-4-31b-it-6bit",
+  "hf": "mlx-community/gemma-4-31b-it-6bit",
+  "einstellung": "mit Denken",
+  "kurz": "gemma 31B 6bit (mlx) Denken"
+ },
+ "gemma-4-31b-it-uncensored-heretic-ara-MLX-6bit-int6-affine@denken-an": {
+  "anzeige": "zecanard/gemma-4-31b-it-uncensored-heretic-ara-MLX-6bit-int6-affine",
+  "hf": "zecanard/gemma-4-31b-it-uncensored-heretic-ara-MLX-6bit-int6-affine",
+  "einstellung": "mit Denken",
+  "kurz": "gemma 31B heretic Denken"
  }
 }

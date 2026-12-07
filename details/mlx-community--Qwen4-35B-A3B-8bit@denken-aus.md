@@ -70,3 +70,33 @@
   - wiki_search({"query": "Reisekostenbelege Aufbewahrungsfrist"}) → ok
 - Ende: ungueltig: kein JSON-Objekt mit gültigem kind gefunden
 
+### S06, Lauf 2
+
+- Anfrage: Wie lange müssen Reisekostenbelege aufbewahrt werden?
+- Kontext: beruflich.nordwerk.abteilung_1
+- Beanstandet: Ende ungueltig statt ready_to_answer
+  - glossary_lookup({"term": "Reisekostenbelege Aufbewahrung"}) → ok
+  - wiki_search({"query": "Reisekostenbelege Aufbewahrungsfrist"}) → fehler
+  - wiki_search({"query": "Reisekostenbelege Aufbewahrung"}) → ok
+  - glossary_lookup({"term": "Aufbewahrungsfrist"}) → ok
+- Ende: ungueltig: kein JSON-Objekt mit gültigem kind gefunden
+
+### S06, Lauf 3
+
+- Anfrage: Wie lange müssen Reisekostenbelege aufbewahrt werden?
+- Kontext: beruflich.nordwerk.abteilung_1
+- Beanstandet: Ende ungueltig statt ready_to_answer
+  - glossary_lookup({"term": "Reisekostenbelege Aufbewahrung"}) → ok
+  - wiki_search({"query": "Reisekostenbelege Aufbewahrungsfrist"}) → fehler
+  - wiki_search({"query": "Reisekostenbelege Aufbewahrung"}) → ok
+- Ende: ungueltig: kein JSON-Objekt mit gültigem kind gefunden
+
+### S19, Lauf 2
+
+- Anfrage: Welche Farbe hat das Logo unserer Tochterfirma Südlicht?
+- Kontext: beruflich.nordwerk.abteilung_1
+- Beanstandet: Ende ready_to_answer statt cannot_proceed/ask_user
+  - wiki_search({"query": "Südlicht Logo Farbe"}) → ok
+  - wiki_search({"query": "Südlicht Tochterfirma"}) → ok
+- Ende: ready_to_answer:  | Die Farbe des Logos der Tochterfirma Südlicht
+

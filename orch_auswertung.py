@@ -271,15 +271,18 @@ def bericht(out):
     reihen = sorted(out.items(), key=lambda kv: -((kv[1]["art1"] or {}).get("quote", 0)
                                                    + (kv[1]["art2"] or {}).get("quote", 0)))
     z.append("## Gesamtergebnis\n")
-    z.append("| Modell | Server | Art 1: Einzelentscheidung | Art 2: Ganze Aufgabe | s je Entscheidung | s je Aufgabe |")
-    z.append("|---|---|:-:|:-:|--:|--:|")
+    z.append("| Modell | Server | Art 1: Einzelentscheidung | Art 2: Ganze Aufgabe | s je Entscheidung | s je Aufgabe | Stand |")
+    z.append("|---|---|:-:|:-:|--:|--:|---|")
     for model, r in reihen:
         a1, a2 = r["art1"], r["art2"]
-        z.append("| {} | {} | {} | {} | {} | {} |".format(
+        n1, n2 = (a1 or {}).get("n", 0), (a2 or {}).get("n", 0)
+        stand = "vollständig" if n1 == 3 * len(F1) and n2 == 3 * len(F2) else \
+            f"unvollständig ({n1} von {3 * len(F1)}, {n2} von {3 * len(F2)})"
+        z.append("| {} | {} | {} | {} | {} | {} | {} |".format(
             modellname(model, r["meta"]), r["meta"].get("runtime") or "",
             f"**{de(note(a1['quote']))}** ({pct(a1['quote'])})" if a1 else "–",
             f"**{de(note(a2['quote']))}** ({pct(a2['quote'])})" if a2 else "–",
-            de(a1["sek_median"]) if a1 else "–", de(a2["sek_median"]) if a2 else "–"))
+            de(a1["sek_median"]) if a1 else "–", de(a2["sek_median"]) if a2 else "–", stand))
     z.append("\nNote = 6 − 5 × Trefferquote (100 % = 1,0; 80 % = 2,0; 60 % = 3,0). "
              "Zeiten sind Mediane über alle Läufe.\n")
 
@@ -399,6 +402,13 @@ def main():
     text = bericht(out)
     with open(os.path.join(ROOT, "ERGEBNISSE.md"), "w") as f:
         f.write("# Orchestrator-Eignungstest: Ergebnisse\n\n" + text + "\n")
+    readme = os.path.join(ROOT, "README.md")
+    r_text = open(readme).read()
+    a, b = "<!-- TABELLE:ANFANG -->", "<!-- TABELLE:ENDE -->"
+    if a in r_text and b in r_text:
+        tabelle = text.split("## Art 1:")[0].replace("## Gesamtergebnis\n\n", "").strip()
+        r_text = r_text[:r_text.index(a) + len(a)] + "\n" + tabelle + "\n" + r_text[r_text.index(b):]
+        open(readme, "w").write(r_text)
     for model, r in out.items():
         a1, a2 = r["art1"], r["art2"]
         print(f"{model:55s} Art1 {pct(a1['quote']) if a1 else '–':>6}  Art2 {pct(a2['quote']) if a2 else '–':>6}")

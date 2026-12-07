@@ -113,3 +113,14 @@ Reihenfolge, nacheinander, damit sich die Modelle nicht gegenseitig bremsen:
 
 - Name des Tests: Orchestrator-Eignungstest.
 - Eigenes Repository: https://github.com/ghaslbe/qwen4-vs-gemma4-Orchestrator-Eignungstest
+
+### 12:05 Denken hilft gemma deutlich
+
+- gemma-4-26b-a4b-it-4bit ohne Denken, drei Läufe vollständig: Art 1 78 %, Art 2 71 %.
+- Dasselbe Modell mit Denken: Art 1 95 % (drei Läufe), dafür 3,6 statt 1,2 Sekunden je Entscheidung.
+  Art 2 läuft noch.
+- Folge für den Plan: Die Frage „4, 6 oder 8 Bit“ wird für die 26B-Varianten in beiden Einstellungen
+  beantwortet. Die übrigen 26B-Varianten laufen deshalb zusätzlich mit Denken (dritte Runde).
+- Beim 31B kostet Denken sehr viel Zeit (rund 20 Token/s). Vorerst läuft nur das 6-Bit-Modell mit Denken.
+- Die README-Tabelle wird jetzt aus der Auswertung erzeugt und zeigt in der Spalte „Stand“, welche Läufe
+  vollständig sind.

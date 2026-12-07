@@ -17,22 +17,27 @@ Geprüft werden zwei Rollen:
 | Umfang | 42 Fälle | 22 Szenarien, höchstens 10 Modellaufrufe je Aufgabe |
 | Richtig, wenn | Art der Entscheidung, Skill und Argumente stimmen | richtiges Ende, richtige Belege, kein verbotener Aufruf, nicht zu früh fertig |
 
-## Zwischenstand (7. Dezember 2026, 11:50 Uhr)
+## Zwischenstand (7. Dezember 2026, 12:05 Uhr)
 
-Die Läufe sind noch nicht abgeschlossen; die gemma-Modelle folgen. Bisher:
+Die Läufe sind noch nicht abgeschlossen; weitere gemma-Modelle folgen. Die Spalte „Stand“ zeigt, was fertig ist.
 
-| Modell | Art 1: Einzelentscheidung | Art 2: Ganze Aufgabe | s je Entscheidung | s je Aufgabe |
-|---|:-:|:-:|--:|--:|
-| [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit), mit Denken, 3 Läufe | **1,0** (99 %) | **1,0** (100 %) | 1,4 | 3,9 |
-| dasselbe ohne Denken, 3 Läufe | **1,3** (94 %) | **1,2** (97 %) | 0,9 | 2,4 |
-| [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit), ohne Denken, nur 1 Lauf | **2,1** (79 %) | **2,4** (73 %) | 1,2 | 4,0 |
+<!-- TABELLE:ANFANG -->
+| Modell | Server | Art 1: Einzelentscheidung | Art 2: Ganze Aufgabe | s je Entscheidung | s je Aufgabe | Stand |
+|---|---|:-:|:-:|--:|--:|---|
+| [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit) (mit Denken, Vorgabe des Servers) | Splash | **1,0** (99 %) | **1,0** (100 %) | 1,4 | 3,9 | vollständig |
+| [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (mit Denken) | oMLX | **1,2** (95 %) | **1,0** (100 %) | 3,6 | 9,5 | unvollständig (126 von 126, 2 von 66) |
+| [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit) (ohne Denken) | Splash | **1,3** (94 %) | **1,3** (94 %) | 0,9 | 2,6 | vollständig |
+| [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (ohne Denken, Vorgabe des Servers) | oMLX | **2,1** (78 %) | **2,4** (71 %) | 1,2 | 3,9 | vollständig |
+
+Note = 6 − 5 × Trefferquote (100 % = 1,0; 80 % = 2,0; 60 % = 3,0). Zeiten sind Mediane über alle Läufe.
+<!-- TABELLE:ENDE -->
 
 - **Qwen4** trifft fast jede Entscheidung, auch auf Deutsch, und braucht dafür trotz Denkphase nur rund
   1,4 Sekunden. Der Test ist für dieses Modell damit fast zu leicht: Unterschiede an der Spitze zeigt er nicht.
-- **gemma-4-26b-a4b-it-4bit** fragt zu oft um Bestätigung, obwohl nur das Veröffentlichen
+- **gemma-4-26b-a4b-it-4bit ohne Denken** fragt zu oft um Bestätigung, obwohl nur das Veröffentlichen
   bestätigungspflichtig ist. Das kostet in beiden Arten die meisten Punkte.
+- **Mit Denken** liegt dasselbe gemma deutlich höher, braucht aber mehrere Sekunden je Entscheidung.
 - Alle Tabellen: [ERGEBNISSE.md](ERGEBNISSE.md). Ablauf und Korrekturen: [PROTOKOLL.md](PROTOKOLL.md).
-
 
 ## Wie getestet wird
 
