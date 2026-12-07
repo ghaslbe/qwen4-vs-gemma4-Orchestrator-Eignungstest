@@ -28,8 +28,11 @@ Die Läufe sind noch nicht abgeschlossen; weitere gemma-Modelle folgen. Die Spal
 | [lmstudio-community/gemma-4-31B-it-MLX-6bit](https://huggingface.co/lmstudio-community/gemma-4-31B-it-MLX-6bit) (ohne Denken, Vorgabe des Servers) | oMLX | **1,0** (100 %) | **1,5** (91 %) | 8,4 | 23,4 | 14 | vollständig |
 | [mlx-community/Qwen4-35B-A3B-8bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-8bit) (ohne Denken) | Splash | **1,3** (94 %) | **1,3** (94 %) | 0,9 | 2,6 | 8 | vollständig |
 | [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (mit Denken) | oMLX | **1,2** (95 %) | **2,1** (77 %) | 3,6 | 13,2 | 42 | vollständig |
+| [lmstudio-community/gemma-4-26B-A4B-it-MLX-8bit](https://huggingface.co/lmstudio-community/gemma-4-26B-A4B-it-MLX-8bit) (ohne Denken, Vorgabe des Servers) | oMLX | **1,9** (83 %) | **1,9** (82 %) | 1,6 | 5,2 | 3 | vollständig |
+| [lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit](https://huggingface.co/lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit) (ohne Denken, Vorgabe des Servers) | oMLX | **2,1** (78 %) | **2,1** (77 %) | 1,3 | 3,9 | 2 | vollständig |
+| [mlx-community/gemma-4-26B-A4B-it-qat-4bit](https://huggingface.co/mlx-community/gemma-4-26B-A4B-it-qat-4bit) (ohne Denken, Vorgabe des Servers) | oMLX | **2,1** (78 %) | **2,1** (77 %) | 1,3 | 3,8 | 2 | vollständig |
 | [mlx-community/gemma-4-26b-a4b-it-4bit](https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit) (ohne Denken, Vorgabe des Servers) | oMLX | **2,1** (78 %) | **2,4** (71 %) | 1,2 | 3,9 | 2 | vollständig |
-| [lmstudio-community/gemma-4-26B-A4B-it-MLX-8bit](https://huggingface.co/lmstudio-community/gemma-4-26B-A4B-it-MLX-8bit) (ohne Denken, Vorgabe des Servers) | oMLX | **1,5** (91 %) | – | 1,7 | – | 3 | unvollständig (11 von 126, 0 von 66) |
+| [mlx-community/gemma-4-26B-A4B-it-qat-q4_0-mlx-aligned](https://huggingface.co/mlx-community/gemma-4-26B-A4B-it-qat-q4_0-mlx-aligned) (ohne Denken, Vorgabe des Servers) | oMLX | **1,2** (96 %) | – | 3,5 | – | 26 | unvollständig (25 von 126, 0 von 66) |
 
 Note = 6 − 5 × Trefferquote (100 % = 1,0; 80 % = 2,0; 60 % = 3,0). Zeiten sind Mediane über alle Läufe. Braucht ein Modell für eine einzelne Entscheidung mehr als 60 Sekunden, gilt der Fall als falsch.
 <!-- TABELLE:ENDE -->

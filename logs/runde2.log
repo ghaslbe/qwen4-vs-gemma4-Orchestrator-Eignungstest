@@ -1,2 +1,29 @@
 === gemma-4-26B-A4B-it-MLX-8bit (oMLX)
    geladen in 40.5 s
+   Art 1, Lauf 1: 42 Fälle neu in 75 s
+   Art 1, Lauf 2: 42 Fälle neu in 71 s
+   Art 1, Lauf 3: 42 Fälle neu in 69 s
+   Art 2, Lauf 1: 22 Fälle neu in 102 s
+   Art 2, Lauf 2: 22 Fälle neu in 113 s
+   Art 2, Lauf 3: 22 Fälle neu in 102 s
+FERTIG
+=== gemma-4-26B-A4B-it-QAT-MLX-4bit (oMLX)
+   geladen in 25.7 s
+   Art 1, Lauf 1: 42 Fälle neu in 58 s
+   Art 1, Lauf 2: 42 Fälle neu in 56 s
+   Art 1, Lauf 3: 42 Fälle neu in 54 s
+   Art 2, Lauf 1: 22 Fälle neu in 75 s
+   Art 2, Lauf 2: 22 Fälle neu in 72 s
+   Art 2, Lauf 3: 22 Fälle neu in 73 s
+FERTIG
+=== gemma-4-26B-A4B-it-qat-4bit (oMLX)
+   geladen in 26.7 s
+   Art 1, Lauf 1: 42 Fälle neu in 58 s
+   Art 1, Lauf 2: 42 Fälle neu in 55 s
+   Art 1, Lauf 3: 42 Fälle neu in 54 s
+   Art 2, Lauf 1: 22 Fälle neu in 75 s
+   Art 2, Lauf 2: 22 Fälle neu in 72 s
+   Art 2, Lauf 3: 22 Fälle neu in 73 s
+FERTIG
+=== gemma-4-26B-A4B-it-qat-q4_0-mlx-aligned (oMLX)
+   geladen in 25.5 s
